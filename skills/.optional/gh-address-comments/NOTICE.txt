@@ -1,0 +1,9 @@
+Source: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments
+Pinned upstream revision: 49f948faa9258a0c61caceaf225e179651397431
+Imported: 2026-10-02
+License: Apache-2.0; see LICENSE.txt.
+
+Fino adaptation:
+- Preserves fetch_comments.py, assets, and LICENSE.txt verbatim.
+- Adapts entrypoint for movable paths, authorization, existing user-selected scope, and fork/pagination limitations.
+- Corrects quoting in upstream UI metadata.

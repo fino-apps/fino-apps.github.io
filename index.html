@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="了解 Fino CLI 如何从 Protobuf 契约生成 Go 服务。在 GitHub 上浏览使用 Fino 构建的项目。">
+  <title>Fino Apps · 从 Proto 契约到 Go 服务</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">&gt;_</span> Fino Apps</a>
+      <nav aria-label="主导航">
+        <a href="#cli">CLI 指南</a>
+        <a href="#projects">项目</a>
+        <a class="github-link" href="https://github.com/fino-apps">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-title">从 Proto 契约<br>到 <span>Go 服务</span></h1>
+          <p>Fino 是一个以 Protobuf 为契约的命令行工具。它初始化项目结构，并根据 <code>.proto</code> 和 <code>package.yaml</code> 生成 Go 服务、客户端和 API 文档。</p>
+          <div class="actions">
+            <a class="button primary" href="#cli">开始使用 Fino</a>
+            <a class="button secondary" href="#projects">浏览项目</a>
+          </div>
+        </div>
+        <div class="terminal command-block" aria-label="创建并生成 Go 服务的命令">
+          <div class="code-bar">
+            <span><span class="terminal-prompt" aria-hidden="true">&gt;_</span> Terminal</span>
+            <button type="button" data-copy hidden>复制命令</button>
+          </div>
+          <pre tabindex="0"><code><span class="comment"># 创建项目并进入项目目录</span>
+<span class="command">fino</span> create
+<span class="command">cd</span> hello-world
+
+<span class="comment"># 检查工具链并生成 Go 服务</span>
+<span class="command">fino</span> doctor --targets=api,service
+<span class="command">fino</span> build --targets=api,service</code></pre>
+          <div class="terminal-output"><span>生成目录</span><code>go/</code><code>backend/</code><code>docs/</code><code>deploy/</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="cli" aria-labelledby="cli-title">
+      <h2 id="cli-title">CLI 指南</h2>
+      <p class="section-intro">安装 Fino 后，运行上方的命令创建项目。修改 <code>proto/</code> 中的契约后，按需重新生成。</p>
+      <div class="guide-grid">
+        <div>
+          <h3>安装</h3>
+          <p>准备 Go 1.25.13 或更新版本，并将 Go 的 bin 目录加入 <code>PATH</code>。安装 CLI 需要 <a href="https://github.com/fino-io/fino">Fino 源码仓库</a> 的访问权限。</p>
+          <div class="command-block light-code" aria-label="安装 Fino 和 Protobuf 插件的命令">
+            <div class="code-bar">
+              <span>Shell</span>
+              <button type="button" data-copy hidden>复制命令</button>
+            </div>
+            <pre tabindex="0"><code>git clone https://github.com/fino-io/fino.git
+cd fino
+go install ./cmd/fino
+go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0
+go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0
+fino version</code></pre>
+          </div>
+          <p class="hint"><code>fino create</code> 默认创建 <code>hello-world/</code>。在你存放新项目的目录中运行它。</p>
+        </div>
+
+        <div>
+          <h3>常用命令</h3>
+          <dl class="commands">
+            <div><dt><code>fino create</code></dt><dd>初始化项目。可用 <code>--package</code> 指定名称，或用 <code>--types</code> 创建纯 Proto 类型项目。</dd></div>
+            <div><dt><code>fino doctor</code></dt><dd>按 <code>--targets</code> 检查项目配置和所需工具。</dd></div>
+            <div><dt><code>fino build</code></dt><dd>按 <code>--targets</code> 生成产物，例如 <code>api</code>、<code>service</code> 或 <code>client</code>。</dd></div>
+            <div><dt><code>fino --help</code></dt><dd>查看命令清单。用 <code>fino build --help</code> 查看子命令参数。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2 id="projects-title">从 Fino 起步的项目</h2>
+            <p class="section-intro">在 GitHub 上查看 fino-apps 组织中使用 Fino 脚手架的项目。</p>
+          </div>
+          <a class="button secondary" href="https://github.com/orgs/fino-apps/repositories">查看组织仓库</a>
+        </div>
+
+        <article class="project">
+          <div class="project-body">
+            <h3><a href="https://github.com/fino-apps/skillhub">SkillHub</a></h3>
+            <p>单机 Skill 技能库，支持从本地或 GitHub 收录 Skill，并离线查看、对比和导出已保存的版本。</p>
+            <p class="repo-path">fino-apps/skillhub</p>
+          </div>
+          <a class="button secondary" href="https://github.com/fino-apps/skillhub">在 GitHub 查看<span class="sr-only"> SkillHub</span></a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">&gt;_</span> Fino Apps</a>
+      <a href="https://github.com/fino-apps/fino-apps.github.io">网站源码</a>
+    </div>
+  </footer>
+  <span class="sr-only" id="copy-status" role="status"></span>
+</body>
+</html>

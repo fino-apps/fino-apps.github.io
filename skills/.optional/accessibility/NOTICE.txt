@@ -1,0 +1,9 @@
+Source: https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/accessibility
+Pinned upstream revision: afa8da942115f2961fdbfa80807ea0b232ff6c00
+Imported: 2026-10-02
+License: MIT; see LICENSE.txt.
+
+Fino adaptation:
+- Preserves upstream references; removes links to omitted sibling skills.
+- Adds project ownership, tool availability, authorization, and measurement boundaries.
+- Corrects contrast text-size units from px to pt; replaces global axe installation with npx.

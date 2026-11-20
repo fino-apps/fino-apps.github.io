@@ -1,0 +1,9 @@
+Source: https://github.com/anthropics/skills/tree/8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4/skills/doc-coauthoring
+Pinned upstream revision: 8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4
+Imported: 2026-10-02
+License: Apache-2.0; see LICENSE.txt.
+
+Fino adaptation:
+- Preserves upstream workflow body in references/workflow.md.
+- Narrows the entrypoint to substantial documentation; adapts interaction and reader testing to available tools.
+- Upstream doc-coauthoring has no per-skill license file; repository README identifies example skills as Apache-2.0. LICENSE.txt is the Apache-2.0 text from frontend-design at the same revision, without adding a copyright holder.
