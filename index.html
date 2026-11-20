@@ -55,20 +55,15 @@
       <div class="guide-grid">
         <div>
           <h3>安装</h3>
-          <p>准备 Go 1.25.13 或更新版本，并将 Go 的 bin 目录加入 <code>PATH</code>。安装 CLI 需要 <a href="https://github.com/fino-io/fino">Fino 源码仓库</a> 的访问权限。</p>
-          <div class="command-block light-code" aria-label="安装 Fino 和 Protobuf 插件的命令">
+          <p>从 <a href="https://github.com/fino-apps/fino-dist/releases">GitHub Releases 下载 Fino CLI</a>，可选 macOS Apple Silicon、macOS Intel 或 Linux x86_64。解压后将可执行文件重命名为 <code>fino</code>，放入 <code>PATH</code> 中的目录，再查看版本。</p>
+          <div class="command-block light-code" aria-label="查看 Fino 版本的命令">
             <div class="code-bar">
               <span>Shell</span>
               <button type="button" data-copy hidden>复制命令</button>
             </div>
-            <pre tabindex="0"><code>git clone https://github.com/fino-io/fino.git
-cd fino
-go install ./cmd/fino
-go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0
-go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0
-fino version</code></pre>
+            <pre tabindex="0"><code>fino version</code></pre>
           </div>
-          <p class="hint"><code>fino create</code> 默认创建 <code>hello-world/</code>。在你存放新项目的目录中运行它。</p>
+          <p class="hint">生成 Go 服务需要 Go 和 Protobuf 插件。创建项目后，<code>fino doctor --targets=api,service</code> 会检查所需工具。</p>
         </div>
 
         <div>
