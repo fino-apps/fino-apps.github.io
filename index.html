@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="了解 Fino CLI 如何从 Protobuf 契约生成 Go 服务。在 GitHub 上浏览使用 Fino 构建的项目。">
-  <title>Fino Apps · 从 Proto 契约到 Go 服务</title>
+  <meta name="description" content="Fino CLI 用于搭建微服务项目，可根据 Protobuf 契约生成 Go 后端、前端代码和部署配置。">
+  <title>Fino Apps · 用 Fino 搭建微服务项目</title>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
 </head>
@@ -25,14 +25,14 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div>
-          <h1 id="hero-title">从 Proto 契约<br>到 <span>Go 服务</span></h1>
-          <p>Fino 是一个以 Protobuf 为契约的命令行工具。它初始化项目结构，并根据 <code>.proto</code> 和 <code>package.yaml</code> 生成 Go 服务、客户端和 API 文档。</p>
+          <h1 id="hero-title">用 Fino 搭建<br><span>微服务项目</span></h1>
+          <p>Fino 是一个微服务项目脚手架工具。它基于 Protobuf 契约生成 Go 后端、前端应用骨架和 API 客户端，并生成 Docker Compose 和 Helm 部署配置。</p>
           <div class="actions">
-            <a class="button primary" href="#cli">开始使用 Fino</a>
+            <a class="button primary" href="#cli">下载与使用</a>
             <a class="button secondary" href="#projects">浏览项目</a>
           </div>
         </div>
-        <div class="terminal command-block" aria-label="创建并生成 Go 服务的命令">
+        <div class="terminal command-block" aria-label="创建微服务项目并生成前后端的命令">
           <div class="code-bar">
             <span><span class="terminal-prompt" aria-hidden="true">&gt;_</span> Terminal</span>
             <button type="button" data-copy hidden>复制命令</button>
@@ -41,10 +41,10 @@
 <span class="command">fino</span> create
 <span class="command">cd</span> hello-world
 
-<span class="comment"># 检查工具链并生成 Go 服务</span>
-<span class="command">fino</span> doctor --targets=api,service
-<span class="command">fino</span> build --targets=api,service</code></pre>
-          <div class="terminal-output"><span>生成目录</span><code>go/</code><code>backend/</code><code>docs/</code><code>deploy/</code></div>
+<span class="comment"># 检查工具链并生成前后端</span>
+<span class="command">fino</span> doctor --targets=service,frontend
+<span class="command">fino</span> build --targets=service,frontend</code></pre>
+          <div class="terminal-output"><span>生成目录</span><code>go/</code><code>backend/</code><code>frontend/</code><code>deploy/</code></div>
         </div>
       </div>
     </section>
@@ -54,8 +54,8 @@
       <p class="section-intro">安装 Fino 后，运行上方的命令创建项目。修改 <code>proto/</code> 中的契约后，按需重新生成。</p>
       <div class="guide-grid">
         <div>
-          <h3>安装</h3>
-          <p>从 <a href="https://github.com/fino-apps/fino-dist/releases">GitHub Releases 下载 Fino CLI</a>，可选 macOS Apple Silicon、macOS Intel 或 Linux x86_64。解压后将可执行文件重命名为 <code>fino</code>，放入 <code>PATH</code> 中的目录，再查看版本。</p>
+          <h3>下载与安装</h3>
+          <p>Fino CLI 安装包随正式版本发布。在 <a href="https://github.com/fino-apps/fino-dist/releases">GitHub Releases</a> 的 Assets 中选择 macOS Apple Silicon、macOS Intel 或 Linux x86_64 安装包。解压后将可执行文件重命名为 <code>fino</code>，放入 <code>PATH</code> 中的目录，再查看版本。</p>
           <div class="command-block light-code" aria-label="查看 Fino 版本的命令">
             <div class="code-bar">
               <span>Shell</span>
@@ -63,7 +63,7 @@
             </div>
             <pre tabindex="0"><code>fino version</code></pre>
           </div>
-          <p class="hint">生成 Go 服务需要 Go 和 Protobuf 插件。创建项目后，<code>fino doctor --targets=api,service</code> 会检查所需工具。</p>
+          <p class="hint">生成 Go 后端需要 Go 1.25.13 或更新版本，以及 <code>protoc-gen-go</code> 和 <code>protoc-gen-go-grpc</code>。生成前端还需要 Node.js 和 npm。<code>fino doctor</code> 会按目标检查工具链。</p>
         </div>
 
         <div>
@@ -71,7 +71,7 @@
           <dl class="commands">
             <div><dt><code>fino create</code></dt><dd>初始化项目。可用 <code>--package</code> 指定名称，或用 <code>--types</code> 创建纯 Proto 类型项目。</dd></div>
             <div><dt><code>fino doctor</code></dt><dd>按 <code>--targets</code> 检查项目配置和所需工具。</dd></div>
-            <div><dt><code>fino build</code></dt><dd>按 <code>--targets</code> 生成产物，例如 <code>api</code>、<code>service</code> 或 <code>client</code>。</dd></div>
+            <div><dt><code>fino build</code></dt><dd>用 <code>--targets</code> 选择生成目标。<code>service</code> 生成 Go 后端和部署配置，<code>frontend</code> 生成前端应用骨架和 API 客户端。也可以单独生成 <code>api</code> 或 Go <code>client</code>。</dd></div>
             <div><dt><code>fino --help</code></dt><dd>查看命令清单。用 <code>fino build --help</code> 查看子命令参数。</dd></div>
           </dl>
         </div>
