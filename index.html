@@ -32,17 +32,17 @@
             <a class="button secondary" href="#projects">浏览项目</a>
           </div>
         </div>
-        <div class="terminal command-block" aria-label="创建微服务项目并生成前后端的命令">
+        <div class="terminal command-block" id="quickstart" aria-label="创建微服务项目并生成前后端的命令">
           <div class="code-bar">
-            <span><span class="terminal-prompt" aria-hidden="true">&gt;_</span> Terminal</span>
+            <span><span class="terminal-prompt" aria-hidden="true">&gt;_</span> 快速开始</span>
             <button type="button" data-copy hidden>复制命令</button>
           </div>
           <pre tabindex="0"><code><span class="comment"># 创建项目并进入项目目录</span>
-<span class="command">fino</span> create
-<span class="command">cd</span> hello-world
+<span class="command">fino</span> create &amp;&amp;
+<span class="command">cd</span> hello-world &amp;&amp;
 
 <span class="comment"># 检查工具链并生成前后端</span>
-<span class="command">fino</span> doctor --targets=service,frontend
+<span class="command">fino</span> doctor --targets=service,frontend &amp;&amp;
 <span class="command">fino</span> build --targets=service,frontend</code></pre>
           <div class="terminal-output"><span>生成目录</span><code>go/</code><code>backend/</code><code>frontend/</code><code>deploy/</code></div>
         </div>
@@ -51,11 +51,17 @@
 
     <section class="section container" id="cli" aria-labelledby="cli-title">
       <h2 id="cli-title">CLI 指南</h2>
-      <p class="section-intro">安装 Fino 后，运行上方的命令创建项目。修改 <code>proto/</code> 中的契约后，按需重新生成。</p>
       <div class="guide-grid">
         <div>
           <h3>下载与安装</h3>
-          <p>Fino CLI 安装包随正式版本发布。在 <a href="https://github.com/fino-apps/fino-dist/releases">GitHub Releases</a> 的 Assets 中选择 macOS Apple Silicon、macOS Intel 或 Linux x86_64 安装包。解压后将可执行文件重命名为 <code>fino</code>，放入 <code>PATH</code> 中的目录，再查看版本。</p>
+          <a class="button primary" href="https://github.com/fino-apps/fino-dist/releases">下载 Fino CLI</a>
+          <p class="install-platforms">在 GitHub Releases 的 Assets 中选择对应架构的安装包。</p>
+          <ul class="platforms">
+            <li>macOS Apple Silicon <code>darwin_arm64</code></li>
+            <li>macOS Intel <code>darwin_amd64</code></li>
+            <li>Linux x86_64 <code>linux_amd64</code></li>
+          </ul>
+          <p>解压后把可执行文件重命名为 <code>fino</code>，放进 <code>PATH</code> 中的目录，然后确认版本。</p>
           <div class="command-block light-code" aria-label="查看 Fino 版本的命令">
             <div class="code-bar">
               <span>Shell</span>
@@ -63,7 +69,8 @@
             </div>
             <pre tabindex="0"><code>fino version</code></pre>
           </div>
-          <p class="hint">生成 Go 后端需要 Go 1.25.13 或更新版本，以及 <code>protoc-gen-go</code> 和 <code>protoc-gen-go-grpc</code>。生成前端还需要 Node.js 和 npm。<code>fino doctor</code> 会按目标检查工具链。</p>
+          <p class="hint">生成 Go 后端需要 Go 1.25.13 或更新版本，以及 <code>protoc-gen-go</code> 和 <code>protoc-gen-go-grpc</code>。生成前端还需要 Node.js 和 npm。</p>
+          <p class="hint">准备好后，运行<a href="#quickstart">快速开始命令</a>检查工具链并生成项目。</p>
         </div>
 
         <div>

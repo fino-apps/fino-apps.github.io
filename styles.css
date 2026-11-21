@@ -108,6 +108,9 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.2; letter-spacing: -
 h3 { font-size: 1.25rem; line-height: 1.35; }
 .guide-grid h3 { margin-bottom: .65rem; }
 .guide-grid p, dd, .project p { color: var(--muted); }
+.install-platforms { margin-top: .85rem; }
+.platforms { margin: .35rem 0 1rem; padding-left: 1.25rem; color: var(--muted); }
+.platforms code { margin-inline-start: .3rem; color: var(--ink); }
 .light-code { margin-top: 1rem; background: white; }
 .light-code .code-bar { background: #edf2f8; }
 .light-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -134,5 +137,8 @@ dd code { white-space: nowrap; }
   .container { width: calc(100% - 2rem); }
   .header-inner { padding-block: .65rem; gap: .4rem .85rem; flex-wrap: wrap; }
   .section-heading, .project { align-items: flex-start; flex-direction: column; }
+  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .github-link { padding-left: .65rem; }
+  [data-copy] { min-height: 2.75rem; }
+  .terminal pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
