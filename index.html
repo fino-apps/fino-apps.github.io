@@ -25,10 +25,10 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div>
-          <h1 id="hero-title">用 AI 搭建<br><span>Go 微服务</span></h1>
+          <h1 id="hero-title">用 AI 搭建<br> <span>Go 微服务</span></h1>
           <p>和 AI 一起用 Fino 搭建服务，轻松上手 Vibe Coding。</p>
           <div class="actions">
-            <a class="button primary" href="#cli">下载与使用</a>
+            <a class="button primary" href="#install">下载与使用</a>
             <a class="button secondary" href="#projects">浏览项目</a>
           </div>
         </div>
@@ -84,16 +84,20 @@ fino version</code></pre>
 
         <div id="generate">
           <h3>生成与运行</h3>
-          <p><a href="https://go.dev/doc/install">安装 Go</a> 1.25.13 或更新版本后，安装生成插件。</p>
-          <div class="command-block light-code" aria-label="安装生成插件">
+          <p><a href="https://go.dev/doc/install">安装 Go</a> 1.25.13 或更新版本后，进入存放新项目的目录。</p>
+          <div class="command-block light-code" aria-label="安装插件并生成服务">
             <div class="code-bar">
-              <span>安装生成插件</span>
+              <span>安装插件并生成服务</span>
               <button type="button" data-copy hidden>复制命令</button>
             </div>
             <pre tabindex="0"><code>GOBIN="$HOME/.local/bin" go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0 &amp;&amp;
-GOBIN="$HOME/.local/bin" go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0</code></pre>
+GOBIN="$HOME/.local/bin" go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0 &amp;&amp;
+fino create &amp;&amp;
+cd hello-world &amp;&amp;
+fino doctor --targets=service &amp;&amp;
+fino build --targets=service</code></pre>
           </div>
-          <p class="hint">进入要存放项目的目录，运行<a href="#quickstart">首屏的生成命令</a>。生成后，在同一个终端启动服务。</p>
+          <p class="hint">生成成功后，在同一个终端启动服务。</p>
           <div id="deploy">
             <div class="command-block light-code" aria-label="启动服务">
               <div class="code-bar">
