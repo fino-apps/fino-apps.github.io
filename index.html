@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Fino CLI 用于搭建微服务项目，可根据 Protobuf 契约生成 Go 后端、前端代码和部署配置。">
-  <title>Fino Apps · 用 Fino 搭建微服务项目</title>
+  <meta name="description" content="Fino 是适合 AI 辅助开发的微服务框架。用自然语言描述需求，借助 AI 快速搭建服务，轻松上手 Vibe Coding。">
+  <title>Fino Apps · 用 AI 快速搭建微服务</title>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
 </head>
@@ -14,7 +14,7 @@
     <div class="container header-inner">
       <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">&gt;_</span> Fino Apps</a>
       <nav aria-label="主导航">
-        <a href="#cli">CLI 指南</a>
+        <a href="#cli">快速上手</a>
         <a href="#projects">项目</a>
         <a class="github-link" href="https://github.com/fino-apps">GitHub</a>
       </nav>
@@ -25,64 +25,87 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div>
-          <h1 id="hero-title">用 Fino 搭建<br><span>微服务项目</span></h1>
-          <p>Fino 是一个微服务项目脚手架工具。它基于 Protobuf 契约生成 Go 后端、前端应用骨架和 API 客户端，并生成 Docker Compose 和 Helm 部署配置。</p>
+          <h1 id="hero-title">用 AI 快速搭建<br><span>微服务</span></h1>
+          <p>Fino 是适合 AI 辅助开发的微服务框架。用自然语言描述需求，让 AI 借助 Fino 搭建服务，轻松上手 Vibe Coding。</p>
           <div class="actions">
-            <a class="button primary" href="#cli">下载与使用</a>
+            <a class="button primary" href="#cli">下载与部署</a>
             <a class="button secondary" href="#projects">浏览项目</a>
           </div>
         </div>
-        <div class="terminal command-block" id="quickstart" aria-label="创建微服务项目并生成前后端的命令">
-          <div class="code-bar">
-            <span><span class="terminal-prompt" aria-hidden="true">&gt;_</span> 快速开始</span>
-            <button type="button" data-copy hidden>复制命令</button>
-          </div>
-          <pre tabindex="0"><code><span class="comment"># 创建项目并进入项目目录</span>
-<span class="command">fino</span> create &amp;&amp;
-<span class="command">cd</span> hello-world &amp;&amp;
-
-<span class="comment"># 检查工具链并生成前后端</span>
-<span class="command">fino</span> doctor --targets=service,frontend &amp;&amp;
-<span class="command">fino</span> build --targets=service,frontend</code></pre>
-          <div class="terminal-output"><span>生成目录</span><code>go/</code><code>backend/</code><code>frontend/</code><code>deploy/</code></div>
+        <div class="command-block terminal">
+          <div class="code-bar">从下载到部署</div>
+          <ol class="hero-steps">
+            <li><a href="#install">下载安装 Fino</a></li>
+            <li><a href="#generate">生成第一个 Go 服务</a></li>
+            <li><a href="#deploy">编译并部署服务</a></li>
+          </ol>
         </div>
       </div>
     </section>
 
     <section class="section container" id="cli" aria-labelledby="cli-title">
-      <h2 id="cli-title">CLI 指南</h2>
-      <div class="guide-grid">
-        <div>
-          <h3>下载与安装</h3>
+      <h2 id="cli-title">快速上手</h2>
+      <ol class="guide-steps">
+        <li id="install">
+          <h3>下载并安装 Fino</h3>
           <a class="button primary" href="https://github.com/fino-apps/fino-dist/releases">下载 Fino CLI</a>
-          <p class="install-platforms">在 GitHub Releases 的 Assets 中选择对应架构的安装包。</p>
+          <p>在下载页的 Assets（附件）中，按系统选择一个 <code>.tar.gz</code> 文件。</p>
           <ul class="platforms">
-            <li>macOS Apple Silicon <code>darwin_arm64</code></li>
-            <li>macOS Intel <code>darwin_amd64</code></li>
-            <li>Linux x86_64 <code>linux_amd64</code></li>
+            <li>Mac（M 系列芯片）<code>darwin_arm64</code></li>
+            <li>Mac（Intel 芯片）<code>darwin_amd64</code></li>
+            <li>Linux（x86-64）<code>linux_amd64</code></li>
           </ul>
-          <p>解压后把可执行文件重命名为 <code>fino</code>，放进 <code>PATH</code> 中的目录，然后确认版本。</p>
-          <div class="command-block light-code" aria-label="查看 Fino 版本的命令">
+          <p>打开终端，进入存放安装包的目录（例如 <code>cd ~/Downloads</code>）。其他系统把第一行改成上表对应的值。</p>
+          <div class="command-block light-code" aria-label="安装 Fino 并确认版本的命令">
             <div class="code-bar">
-              <span>Shell</span>
+              <span>终端</span>
               <button type="button" data-copy hidden>复制命令</button>
             </div>
-            <pre tabindex="0"><code>fino version</code></pre>
+            <pre tabindex="0"><code>platform=darwin_arm64
+tar -xzf fino_*_"${platform}".tar.gz &amp;&amp;
+mkdir -p "$HOME/.local/bin" &amp;&amp;
+install -m 755 "fino_${platform}" "$HOME/.local/bin/fino" &amp;&amp;
+export PATH="$HOME/.local/bin:$PATH" &amp;&amp;
+fino version</code></pre>
           </div>
-          <p class="hint">生成 Go 后端需要 Go 1.25.13 或更新版本，以及 <code>protoc-gen-go</code> 和 <code>protoc-gen-go-grpc</code>。生成前端还需要 Node.js 和 npm。</p>
-          <p class="hint">准备好后，运行<a href="#quickstart">快速开始命令</a>检查工具链并生成项目。</p>
-        </div>
+          <p class="hint">看到 Fino 的版本号后，在同一个终端继续。以后打开新终端，可以再运行上面的 <code>export PATH</code> 一行。</p>
+        </li>
 
-        <div>
-          <h3>常用命令</h3>
-          <dl class="commands">
-            <div><dt><code>fino create</code></dt><dd>初始化项目。可用 <code>--package</code> 指定名称，或用 <code>--types</code> 创建纯 Proto 类型项目。</dd></div>
-            <div><dt><code>fino doctor</code></dt><dd>按 <code>--targets</code> 检查项目配置和所需工具。</dd></div>
-            <div><dt><code>fino build</code></dt><dd>用 <code>--targets</code> 选择生成目标。<code>service</code> 生成 Go 后端和部署配置，<code>frontend</code> 生成前端应用骨架和 API 客户端。也可以单独生成 <code>api</code> 或 Go <code>client</code>。</dd></div>
-            <div><dt><code>fino --help</code></dt><dd>查看命令清单。用 <code>fino build --help</code> 查看子命令参数。</dd></div>
-          </dl>
-        </div>
-      </div>
+        <li id="generate">
+          <h3>生成第一个 Go 服务</h3>
+          <p>先<a href="https://go.dev/doc/install">安装 Go</a>（1.25.13 或更新版本）。下面的命令会安装两个代码生成插件，再创建并生成 <code>hello-world</code> 项目。</p>
+          <div class="command-block light-code" aria-label="创建并生成示例服务的命令">
+            <div class="code-bar">
+              <span>终端</span>
+              <button type="button" data-copy hidden>复制命令</button>
+            </div>
+            <pre tabindex="0"><code>GOBIN="$HOME/.local/bin" go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0 &amp;&amp;
+GOBIN="$HOME/.local/bin" go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0 &amp;&amp;
+fino create &amp;&amp;
+cd hello-world &amp;&amp;
+fino doctor --targets=service &amp;&amp;
+fino build --targets=service</code></pre>
+          </div>
+          <p class="hint">生成后，把 <code>hello-world</code> 打开给 AI，试着说「帮我把这个示例改成待办事项 API，并验证接口能正常响应。」</p>
+        </li>
+
+        <li id="deploy">
+          <h3>编译并部署服务</h3>
+          <p>在刚才的项目目录运行下面的命令，编译并在当前终端启动服务。也可以在内网 Linux 服务器上按同样的步骤运行。</p>
+          <div class="command-block light-code" aria-label="编译并启动服务的命令">
+            <div class="code-bar">
+              <span>终端</span>
+              <button type="button" data-copy hidden>复制命令</button>
+            </div>
+            <pre tabindex="0"><code>cd backend &amp;&amp;
+(test -f .env || cp .env.example .env) &amp;&amp;
+go build -o hello-world-server ./cmd/hello-world-server &amp;&amp;
+./hello-world-server</code></pre>
+          </div>
+          <p>本机启动后，在浏览器打开 <a href="http://localhost:31101/hello-world/v1/resources">示例 API</a>。看到 JSON 响应就表示服务已启动。回到终端按 <kbd>Ctrl+C</kbd> 停止。</p>
+          <p class="hint">要部署到服务器并在后台运行，打开项目里的 <code>deploy/compose/README.md</code>，按说明构建镜像、配置并启动。对外开放前先配置访问控制。</p>
+        </li>
+      </ol>
     </section>
 
     <section class="projects section" id="projects" aria-labelledby="projects-title">
@@ -90,7 +113,6 @@
         <div class="section-heading">
           <div>
             <h2 id="projects-title">从 Fino 起步的项目</h2>
-            <p class="section-intro">在 GitHub 上查看 fino-apps 组织中使用 Fino 脚手架的项目。</p>
           </div>
           <a class="button secondary" href="https://github.com/orgs/fino-apps/repositories">查看组织仓库</a>
         </div>
