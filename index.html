@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="用 Fino 和 AI 生成、运行和部署 Go 微服务。">
+  <meta name="description" content="用 Fino 和 AI 搭建 Go 微服务，从二进制安装到运行和部署。">
   <title>Fino Apps · 用 AI 搭建 Go 微服务</title>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
@@ -14,95 +14,128 @@
     <div class="container header-inner">
       <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">&gt;_</span> Fino Apps</a>
       <nav aria-label="主导航">
-        <a href="#cli">快速上手</a>
-        <a href="https://github.com/fino-apps">GitHub ↗</a>
+        <a href="#cli">CLI 指南</a>
+        <a href="#projects">项目</a>
+        <a class="github-link" href="https://github.com/fino-apps">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <h1 id="hero-title">用 AI 搭建 <span>Go 微服务</span></h1>
-        <p>用自然语言描述需求，让 AI 借助 Fino 搭建服务，轻松上手 Vibe Coding。</p>
-        <a class="button" href="https://github.com/fino-apps/fino-dist/releases">下载 Fino CLI</a>
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-title">用 AI 搭建<br><span>Go 微服务</span></h1>
+          <p>和 AI 一起用 Fino 搭建服务，轻松上手 Vibe Coding。</p>
+          <div class="actions">
+            <a class="button primary" href="#cli">下载与使用</a>
+            <a class="button secondary" href="#projects">浏览项目</a>
+          </div>
+        </div>
+        <div class="terminal command-block" id="quickstart" aria-label="创建项目和生成 Go 服务的命令">
+          <div class="code-bar">
+            <span><span class="terminal-prompt" aria-hidden="true">&gt;_</span> 快速开始</span>
+            <button type="button" data-copy hidden>复制命令</button>
+          </div>
+          <pre tabindex="0"><code><span class="comment"># 创建项目并进入项目目录</span>
+<span class="command">fino</span> create &amp;&amp;
+<span class="command">cd</span> hello-world &amp;&amp;
+
+<span class="comment"># 检查环境并生成 Go 服务</span>
+<span class="command">fino</span> doctor --targets=service &amp;&amp;
+<span class="command">fino</span> build --targets=service</code></pre>
+          <div class="terminal-output"><span>生成目录</span><code>go/</code><code>backend/</code><code>deploy/</code></div>
+        </div>
       </div>
     </section>
 
     <section class="section container" id="cli" aria-labelledby="cli-title">
-      <h2 id="cli-title">快速上手</h2>
-      <ol class="guide" role="list">
-        <li class="split" id="install">
-          <div class="step-info">
-            <h3><span class="step-number" aria-hidden="true">1</span> 安装 Fino CLI</h3>
-            <p>从 <a href="https://github.com/fino-apps/fino-dist/releases">Releases</a> 的 Assets 下载压缩包，在下载目录运行命令。</p>
+      <h2 id="cli-title">CLI 指南</h2>
+      <div class="guide-grid">
+        <div id="install">
+          <h3>下载与安装</h3>
+          <div class="download-actions">
             <label class="platform" hidden>
-              <span>系统</span>
+              <span class="sr-only">操作系统</span>
               <select id="platform">
                 <option value="darwin_arm64">macOS · Apple 芯片</option>
                 <option value="darwin_amd64">macOS · Intel 芯片</option>
                 <option value="linux_amd64">Linux · x86-64</option>
               </select>
             </label>
-            <p class="note">安装包后缀 <code id="asset-platform">_darwin_arm64.tar.gz</code></p>
-            <noscript><p>Intel Mac 和 Linux x86-64 分别用 <code>darwin_amd64</code> 和 <code>linux_amd64</code> 替换安装包后缀中的平台名和命令第一行的值。</p></noscript>
+            <a class="button primary" href="https://github.com/fino-apps/fino-dist/releases" target="_blank" rel="noopener">下载 Fino CLI <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开发布页）</span></a>
           </div>
-          <div>
-            <div class="command-block" aria-label="安装 Fino 并确认版本">
+          <p class="hint">在发布页的 Assets 中下载以 <code id="asset-platform">_darwin_arm64.tar.gz</code> 结尾的文件，然后在下载目录运行命令。</p>
+          <noscript><p class="hint">Intel Mac 和 Linux x86-64 分别用 <code>darwin_amd64</code> 和 <code>linux_amd64</code> 替换安装包后缀中的平台名和命令第一行的值。</p></noscript>
+          <div class="command-block light-code" aria-label="安装 Fino">
+            <div class="code-bar">
+              <span>安装 Fino</span>
               <button type="button" data-copy hidden>复制命令</button>
-              <pre><code>platform=<span id="install-platform">darwin_arm64</span>
+            </div>
+            <pre tabindex="0"><code>platform=<span id="install-platform">darwin_arm64</span>
 tar -xzf fino_*_"${platform}".tar.gz &amp;&amp;
 mkdir -p "$HOME/.local/bin" &amp;&amp;
 install -m 755 "fino_${platform}" "$HOME/.local/bin/fino" &amp;&amp;
 export PATH="$HOME/.local/bin:$PATH" &amp;&amp;
 fino version</code></pre>
-            </div>
-            <p class="note">继续使用同一个终端。新开终端时，重新执行 <code>export PATH</code> 一行。</p>
           </div>
-        </li>
+          <p class="hint">看到版本号后，在同一个终端继续。换终端时，重新执行 <code>export PATH</code> 一行。</p>
+        </div>
 
-        <li class="split" id="generate">
-          <div class="step-info">
-            <h3><span class="step-number" aria-hidden="true">2</span> 生成服务</h3>
-            <p><a href="https://go.dev/doc/install">安装 Go</a> 1.25.13 或更新版本后，进入要存放项目的目录。</p>
-          </div>
-          <div>
-            <div class="command-block" aria-label="创建并生成示例服务">
+        <div id="generate">
+          <h3>生成与运行</h3>
+          <p><a href="https://go.dev/doc/install">安装 Go</a> 1.25.13 或更新版本后，安装生成插件。</p>
+          <div class="command-block light-code" aria-label="安装生成插件">
+            <div class="code-bar">
+              <span>安装生成插件</span>
               <button type="button" data-copy hidden>复制命令</button>
-              <pre><code>GOBIN="$HOME/.local/bin" go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0 &amp;&amp;
-GOBIN="$HOME/.local/bin" go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0 &amp;&amp;
-fino create &amp;&amp;
-cd hello-world &amp;&amp;
-fino doctor --targets=service &amp;&amp;
-fino build --targets=service</code></pre>
             </div>
+            <pre tabindex="0"><code>GOBIN="$HOME/.local/bin" go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0 &amp;&amp;
+GOBIN="$HOME/.local/bin" go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0</code></pre>
           </div>
-        </li>
-
-        <li class="split" id="deploy">
-          <div class="step-info">
-            <h3><span class="step-number" aria-hidden="true">3</span> 编译并运行</h3>
-            <p>部署到服务器时，参照项目里的 <code>deploy/compose/README.md</code>。</p>
-          </div>
-          <div>
-            <div class="command-block" aria-label="编译并启动示例服务">
-              <button type="button" data-copy hidden>复制命令</button>
-              <pre><code>cd backend &amp;&amp;
+          <p class="hint">进入要存放项目的目录，运行<a href="#quickstart">首屏的生成命令</a>。生成后，在同一个终端启动服务。</p>
+          <div id="deploy">
+            <div class="command-block light-code" aria-label="启动服务">
+              <div class="code-bar">
+                <span>启动服务</span>
+                <button type="button" data-copy hidden>复制命令</button>
+              </div>
+              <pre tabindex="0"><code>cd backend &amp;&amp;
 (test -f .env || cp .env.example .env) &amp;&amp;
 go build -o hello-world-server ./cmd/hello-world-server &amp;&amp;
 ./hello-world-server</code></pre>
             </div>
-            <p class="note"><a href="http://localhost:31101/hello-world/v1/resources">打开示例 API</a> 验证启动，按 <kbd>Ctrl+C</kbd> 停止。</p>
           </div>
-        </li>
-      </ol>
+          <p class="hint"><a href="http://localhost:31101/hello-world/v1/resources">打开示例 API</a> 验证启动，按 <kbd>Ctrl+C</kbd> 停止。服务器部署见 <code>deploy/compose/README.md</code>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2 id="projects-title">从 Fino 起步的项目</h2>
+          </div>
+          <a class="button secondary" href="https://github.com/orgs/fino-apps/repositories">查看组织仓库</a>
+        </div>
+
+        <article class="project">
+          <div class="project-body">
+            <h3><a href="https://github.com/fino-apps/skillhub">SkillHub</a></h3>
+            <p>单机 Skill 技能库，支持从本地或 GitHub 收录 Skill，并离线查看、对比和导出已保存的版本。</p>
+            <p class="repo-path">fino-apps/skillhub</p>
+          </div>
+          <a class="button secondary" href="https://github.com/fino-apps/skillhub">在 GitHub 查看<span class="sr-only"> SkillHub</span></a>
+        </article>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a id="projects" href="https://github.com/fino-apps/skillhub">示例项目 · SkillHub ↗</a>
-      <a href="https://github.com/fino-apps/fino-apps.github.io">网站源码 ↗</a>
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">&gt;_</span> Fino Apps</a>
+      <a href="https://github.com/fino-apps/fino-apps.github.io">网站源码</a>
     </div>
   </footer>
   <span class="sr-only" id="copy-status" role="status"></span>
