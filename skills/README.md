@@ -30,6 +30,8 @@
 | [doc-coauthoring](.optional/doc-coauthoring/SKILL.md) | RFC、技术方案和架构决策；`$doc-coauthoring 编写订单服务拆分方案` | 本地 Markdown 即可，连接器可选 | [Anthropic](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring)，Apache-2.0 |
 | [accessibility](.optional/accessibility/SKILL.md) | 深入无障碍审查；`$accessibility 审查弹窗焦点和表单错误提示` | 实测需浏览器；Lighthouse/axe 可选 | [web-quality-skills](https://github.com/addyosmani/web-quality-skills)，社区项目，MIT |
 | [performance](.optional/performance/SKILL.md) | 加载、图片、字体、网络和浏览器性能；`$performance 排查首页加载缓慢` | 实测需浏览器和性能工具；DevTools MCP 可选 | [web-quality-skills](https://github.com/addyosmani/web-quality-skills)，社区项目，MIT |
+| [seo-and-geo](.optional/seo-and-geo/SKILL.md) | 技术 SEO、社交分享卡片与 `llms.txt` 检查；`$seo-and-geo 审查官网 meta 和 llms.txt` | 本地 HTML/Markdown 即可 | 本仓库维护 |
+| [oss-launch-copy](.optional/oss-launch-copy/SKILL.md) | 开源项目发布文案与多渠道宣传清单；`$oss-launch-copy 生成 V2EX 和 Show HN 发布稿` | 本地 Markdown 即可 | 本仓库维护 |
 
 移动时保留脚本、数据和引用，并按实际位置定位资源。重新安装会补齐备选目录中的缺失文件；默认保留定制内容，`--force` 会覆盖模板文件。
 

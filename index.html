@@ -3,8 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="用 Fino 和 AI 搭建 Go 微服务，从二进制安装到运行和部署。">
   <title>Fino Apps · 用 AI 搭建 Go 微服务</title>
+  <meta name="description" content="Fino CLI 基于 Protobuf 契约生成 Go 微服务、前端应用骨架与部署配置，并随项目内置 AI Skills，帮助你更高效地用 AI 搭建和维护服务。">
+  <meta name="theme-color" content="#101c30">
+  <link rel="canonical" href="https://fino-apps.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Fino Apps">
+  <meta property="og:title" content="Fino Apps · 用 AI 搭建 Go 微服务">
+  <meta property="og:description" content="Protobuf 契约驱动，一键生成 go/、backend/、deploy/ 骨架，并内置面向 AI 编程助手的工程 Skills。">
+  <meta property="og:url" content="https://fino-apps.github.io/">
+  <meta property="og:image" content="https://fino-apps.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fino Apps · 用 AI 搭建 Go 微服务">
+  <meta name="twitter:description" content="Protobuf 契约驱动，一键生成 Go 微服务与部署配置，内置 AI Skills。">
+  <meta name="twitter:image" content="https://fino-apps.github.io/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Fino CLI",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Linux",
+    "url": "https://fino-apps.github.io/",
+    "downloadUrl": "https://github.com/fino-apps/fino-dist/releases",
+    "description": "基于 Protobuf 契约生成 Go 后端、前端应用骨架与部署配置，并内置 AI Skills 的微服务开发工具。"
+  }
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
 </head>
@@ -14,7 +42,9 @@
     <div class="container header-inner">
       <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">&gt;_</span> Fino Apps</a>
       <nav aria-label="主导航">
+        <a href="#features">核心特性</a>
         <a href="#cli">CLI 指南</a>
+        <a href="#skills">AI Skills</a>
         <a href="#projects">项目</a>
         <a class="github-link" href="https://github.com/fino-apps">GitHub</a>
       </nav>
@@ -25,11 +55,13 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div>
+          <p class="eyebrow">Protobuf 契约驱动 · 内置 AI Skills</p>
           <h1 id="hero-title">用 AI 搭建<br> <span>Go 微服务</span></h1>
-          <p>和 AI 一起用 Fino 搭建服务，轻松上手 Vibe Coding。</p>
+          <p class="hero-copy">基于 Protobuf 契约生成 Go 后端、前端骨架与部署配置，让 AI 编程助手按清晰的工程边界协作。</p>
           <div class="actions">
             <a class="button primary" href="#install">下载与使用</a>
             <a class="button secondary" href="#projects">浏览项目</a>
+            <a class="button ghost" href="https://github.com/fino-apps/fino-dist/releases" target="_blank" rel="noopener">查看 Releases <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开发布页）</span></a>
           </div>
         </div>
         <div class="terminal command-block" id="quickstart" aria-label="创建项目和生成 Go 服务的命令">
@@ -44,7 +76,33 @@
 <span class="comment"># 检查环境并生成 Go 服务</span>
 <span class="command">fino</span> doctor --targets=service &amp;&amp;
 <span class="command">fino</span> build --targets=service</code></pre>
-          <div class="terminal-output"><span>生成目录</span><code>go/</code><code>backend/</code><code>deploy/</code></div>
+          <div class="terminal-output"><span>生成目录</span><code>go/</code><code>backend/</code><code>deploy/</code><code>skills/</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="features-title">为什么选择 Fino</h2>
+          <p>把 AI 的编码速度，落到可控、可演进的工程结构上。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <p class="card-index" aria-hidden="true">01</p>
+            <h3>Protobuf 契约驱动</h3>
+            <p>一份 <code>proto/</code> 定义数据类型与服务接口，统一生成 <code>go/</code>、<code>backend/</code> 与 <code>deploy/</code>，减少前后端与部署配置漂移。</p>
+          </article>
+          <article class="card">
+            <p class="card-index" aria-hidden="true">02</p>
+            <h3>标准可维护代码</h3>
+            <p>生成目录清晰、归属明确，保留用户扩展点与合并标记。不绑定黑盒框架，业务代码始终由你掌控。</p>
+          </article>
+          <article class="card">
+            <p class="card-index" aria-hidden="true">03</p>
+            <h3>开箱内置 AI Skills</h3>
+            <p>随 <code>fino create</code> 安装工程、设计与安全技能，让 Codex、Claude 等助手直接理解契约、代码归属与验证流程。</p>
+          </article>
         </div>
       </div>
     </section>
@@ -115,23 +173,82 @@ go build -o hello-world-server ./cmd/hello-world-server &amp;&amp;
       </div>
     </section>
 
+    <section class="skills-section section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2 id="skills-title">内置 AI Skills</h2>
+            <p class="section-subtitle">随 <code>fino create</code> 安装，也可用 <code>fino create skills --output=&lt;project-root&gt;</code> 补装。</p>
+          </div>
+          <a class="button secondary" href="https://github.com/fino-apps/fino-apps.github.io/blob/main/skills/README.md">查看完整清单</a>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <code>fino</code>
+            <p>Proto 契约、代码归属、实现、构建与发布</p>
+          </div>
+          <div class="skill-item">
+            <code>frontend-design</code>
+            <p>业务页面布局、交互和视觉设计</p>
+          </div>
+          <div class="skill-item">
+            <code>web-design-guidelines</code>
+            <p>UI 实现与无障碍交互审查</p>
+          </div>
+          <div class="skill-item">
+            <code>vercel-react-best-practices</code>
+            <p>请求、包体积与 React 渲染性能</p>
+          </div>
+          <div class="skill-item">
+            <code>playwright</code>
+            <p>浏览器操作、截图与端到端流程验证</p>
+          </div>
+          <div class="skill-item">
+            <code>gh-fix-ci</code>
+            <p>GitHub Actions 失败诊断与修复</p>
+          </div>
+          <div class="skill-item">
+            <code>security-best-practices</code>
+            <p>Go、JS/TS 安全审查与安全默认值</p>
+          </div>
+          <div class="skill-item">
+            <code>security-threat-model</code>
+            <p>资产、信任边界与攻击路径分析</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="projects section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-heading">
           <div>
             <h2 id="projects-title">从 Fino 起步的项目</h2>
+            <p class="section-subtitle">用真实开源项目验证开发效率与长期可维护性。</p>
           </div>
           <a class="button secondary" href="https://github.com/orgs/fino-apps/repositories">查看组织仓库</a>
         </div>
 
         <article class="project">
           <div class="project-body">
-            <h3><a href="https://github.com/fino-apps/skillhub">SkillHub</a></h3>
+            <div class="project-title-row">
+              <h3><a href="https://github.com/fino-apps/skillhub">SkillHub</a></h3>
+              <ul class="tag-list" aria-label="项目标签">
+                <li>Go</li>
+                <li>单机应用</li>
+                <li>Skill 管理</li>
+              </ul>
+            </div>
             <p>单机 Skill 技能库，支持从本地或 GitHub 收录 Skill，并离线查看、对比和导出已保存的版本。</p>
             <p class="repo-path">fino-apps/skillhub</p>
           </div>
           <a class="button secondary" href="https://github.com/fino-apps/skillhub">在 GitHub 查看<span class="sr-only"> SkillHub</span></a>
         </article>
+
+        <div class="cta-strip">
+          <p>用 Fino 搭建了新的开源项目？欢迎到 GitHub 提交 Issue 或 PR 一起展示。</p>
+          <a href="https://github.com/fino-apps/fino-apps.github.io/issues">提交展示 / 反馈 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   </main>
@@ -139,7 +256,12 @@ go build -o hello-world-server ./cmd/hello-world-server &amp;&amp;
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">&gt;_</span> Fino Apps</a>
-      <a href="https://github.com/fino-apps/fino-apps.github.io">网站源码</a>
+      <div class="footer-links">
+        <a href="https://github.com/fino-apps/fino-dist/releases">Releases</a>
+        <a href="https://github.com/fino-apps">GitHub 组织</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/fino-apps/fino-apps.github.io">网站源码</a>
+      </div>
     </div>
   </footer>
   <span class="sr-only" id="copy-status" role="status"></span>

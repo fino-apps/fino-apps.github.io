@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glow" cx="88%" cy="8%" r="68%">
+      <stop offset="0%" stop-color="#1b365e" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#101c30" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#9ebef0" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#101c30"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Brand -->
+  <g transform="translate(80 76)">
+    <rect width="52" height="52" rx="11" fill="#1b53b6"/>
+    <path d="M14 18l11 8-11 8" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="28" y1="34" x2="40" y2="34" stroke="#92c1ff" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="68" y="36" fill="#f6f9ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="28" font-weight="700">Fino Apps</text>
+  </g>
+
+  <!-- Title -->
+  <text x="80" y="255" fill="#f6f9ff" font-family="Inter, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="68" font-weight="800" letter-spacing="-2">用 AI 搭建</text>
+  <text x="80" y="340" fill="#85b9ff" font-family="Inter, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="68" font-weight="800" letter-spacing="-2">Go 微服务</text>
+
+  <!-- Subtitle -->
+  <text x="80" y="408" fill="#c5d4e9" font-family="Inter, PingFang SC, Microsoft YaHei, system-ui, sans-serif" font-size="23" font-weight="400">Protobuf 契约 · 标准代码骨架 · 内置 AI Skills</text>
+
+  <!-- Pills -->
+  <g transform="translate(80 462)">
+    <rect x="0" y="0" width="144" height="44" rx="22" fill="#162640" stroke="#38506f"/>
+    <text x="72" y="28" text-anchor="middle" fill="#d7e7ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18">go/ backend/</text>
+    <rect x="160" y="0" width="112" height="44" rx="22" fill="#162640" stroke="#38506f"/>
+    <text x="216" y="28" text-anchor="middle" fill="#d7e7ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18">deploy/</text>
+    <rect x="288" y="0" width="112" height="44" rx="22" fill="#162640" stroke="#38506f"/>
+    <text x="344" y="28" text-anchor="middle" fill="#92c1ff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18">skills/</text>
+  </g>
+
+  <!-- Terminal card -->
+  <g transform="translate(690 156)">
+    <rect width="430" height="318" rx="14" fill="#0c1728" stroke="#38506f" stroke-width="1.5"/>
+    <rect width="430" height="48" rx="14" fill="#162640"/>
+    <rect y="34" width="430" height="14" fill="#162640"/>
+    <line x1="0" y1="48" x2="430" y2="48" stroke="#2b405c" stroke-width="1"/>
+    <circle cx="26" cy="24" r="5" fill="#4e6585"/>
+    <circle cx="44" cy="24" r="5" fill="#4e6585"/>
+    <circle cx="62" cy="24" r="5" fill="#4e6585"/>
+    <text x="86" y="29" fill="#d8e6fb" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">&gt;_ 快速开始</text>
+
+    <text x="28" y="96" fill="#9fb1c9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="16"># 创建并生成 Go 服务</text>
+    <text x="28" y="132" fill="#e3edfc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17"><tspan fill="#8ec4ff">fino</tspan> create &amp;&amp;</text>
+    <text x="28" y="164" fill="#e3edfc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17"><tspan fill="#8ec4ff">cd</tspan> hello-world &amp;&amp;</text>
+    <text x="28" y="196" fill="#e3edfc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17"><tspan fill="#8ec4ff">fino</tspan> doctor --targets=service &amp;&amp;</text>
+    <text x="28" y="228" fill="#e3edfc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="17"><tspan fill="#8ec4ff">fino</tspan> build --targets=service</text>
+
+    <line x1="0" y1="262" x2="430" y2="262" stroke="#2b405c" stroke-width="1"/>
+    <text x="28" y="295" fill="#adbfda" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">生成目录  <tspan fill="#d7e7ff">go/  backend/  deploy/</tspan></text>
+  </g>
+
+  <!-- Footer URL -->
+  <text x="80" y="576" fill="#8cbbfa" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="20">fino-apps.github.io</text>
+  <text x="1120" y="576" text-anchor="end" fill="#9fb1c9" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18">github.com/fino-apps</text>
+</svg>
