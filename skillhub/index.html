@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillHub · Fino Apps</title>
+  <meta name="description" content="SkillHub 是基于 Fino 构建的本地优先 AI 技能管理器，内置 429 个精选技能，支持多渠道收录、版本对比、工作区同步、调用统计与 MCP 服务集成。">
+  <meta name="theme-color" content="#101c30">
+  <link rel="canonical" href="https://fino-apps.github.io/skillhub/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Fino Apps">
+  <meta property="og:title" content="SkillHub · 本地 AI 技能管理器">
+  <meta property="og:description" content="收集、对比并同步你的 AI Agent Skills，内置 429 个精选技能与本机 MCP 服务。">
+  <meta property="og:url" content="https://fino-apps.github.io/skillhub/">
+  <meta property="og:image" content="https://fino-apps.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SkillHub · 本地 AI 技能管理器">
+  <meta name="twitter:description" content="收集、对比并同步你的 AI Agent Skills，基于 Fino 构建。">
+  <meta name="twitter:image" content="https://fino-apps.github.io/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SkillHub",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS 13+",
+    "url": "https://fino-apps.github.io/skillhub/",
+    "downloadUrl": "https://github.com/fino-apps/skillhub/releases",
+    "codeRepository": "https://github.com/fino-apps/skillhub",
+    "description": "本地优先的 AI Agent Skills 图形化管理工具，支持多渠道收录、版本差异对比、工作区同步、调用统计与 MCP 服务集成。"
+  }
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true">&gt;_</span> Fino Apps</a>
+      <nav aria-label="主导航">
+        <a href="../#features">核心特性</a>
+        <a href="../#cli">CLI 指南</a>
+        <a href="../#skills">AI Skills</a>
+        <a href="../#projects">项目</a>
+        <a class="github-link" href="https://github.com/fino-apps/skillhub">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="breadcrumb">
+            <a href="../">Fino Apps</a>
+            <span aria-hidden="true">/</span>
+            <a href="../#projects">项目</a>
+            <span aria-hidden="true">/</span>
+            <span>SkillHub</span>
+          </p>
+          <h1 id="hero-title"><span>SkillHub</span></h1>
+          <p class="hero-copy">本地优先的 AI 技能管理器 —— 帮助你收集散落在本地、项目和 GitHub 上的 Skills，对比版本差异，并在多工作区中统一管理与复用。</p>
+          <ul class="tag-list dark" aria-label="项目特点">
+            <li>macOS 13+ 桌面版</li>
+            <li>内置 429 个精选技能</li>
+            <li>MCP 服务集成</li>
+            <li>Apache 2.0</li>
+          </ul>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/fino-apps/skillhub/blob/main/README.md" target="_blank" rel="noopener">阅读 SkillHub README <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+            <a class="button secondary" href="https://github.com/fino-apps/skillhub/releases" target="_blank" rel="noopener">下载桌面版 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+            <a class="button ghost" href="https://github.com/fino-apps/skillhub/blob/main/README.en.md" target="_blank" rel="noopener">English README <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="terminal command-block" aria-label="macOS 首次打开放行与本地运行命令">
+          <div class="code-bar">
+            <span><span class="terminal-prompt" aria-hidden="true">&gt;_</span> 快速命令</span>
+            <button type="button" data-copy hidden>复制命令</button>
+          </div>
+          <pre tabindex="0"><code><span class="comment"># macOS 桌面版若被系统拦截，可清除下载隔离属性</span>
+<span class="command">xattr</span> -cr /Applications/skillhub.app
+
+<span class="comment"># 或者从源码启动前后端服务</span>
+<span class="command">cd</span> backend &amp;&amp; <span class="command">go</span> run ./cmd/skillhub-server
+<span class="command">cd</span> frontend &amp;&amp; <span class="command">npm</span> ci &amp;&amp; <span class="command">npm</span> run dev</code></pre>
+          <div class="terminal-output"><span>技术栈</span><code>Go</code><code>Fino</code><code>Protobuf</code><code>MCP</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="features-title">核心功能</h2>
+          <p>基于 Fino 的 Protobuf 契约构建，聚焦本地可控的 AI Skills 全生命周期管理。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="card">
+            <p class="card-index" aria-hidden="true">01</p>
+            <h3>开箱即用</h3>
+            <p>内置 429 个精选技能，首次启动自动导入，支持按名称、来源、分类与标签快速检索与预览。</p>
+          </article>
+          <article class="card">
+            <p class="card-index" aria-hidden="true">02</p>
+            <h3>多渠道收录</h3>
+            <p>浏览 <code>skills.sh</code> 榜单与推荐，或从 GitHub 仓库（支持批量扫描与稀疏检出）、本地目录及 ZIP 包导入。</p>
+          </article>
+          <article class="card">
+            <p class="card-index" aria-hidden="true">03</p>
+            <h3>版本与差异</h3>
+            <p>在线查看说明与文件树，维护历史快照，对比版本差异并跟踪 GitHub 上游更新。</p>
+          </article>
+          <article class="card">
+            <p class="card-index" aria-hidden="true">04</p>
+            <h3>工作区管理</h3>
+            <p>统一管理用户级与项目级 Agent 技能目录，支持双向同步、更新回退、回收站恢复与全局指令单源同步。</p>
+          </article>
+          <article class="card">
+            <p class="card-index" aria-hidden="true">05</p>
+            <h3>调用统计</h3>
+            <p>采集本机多平台 AI 会话日志，按工作区、平台与时间段分析 Skill 调用趋势、对比与排行。</p>
+          </article>
+          <article class="card">
+            <p class="card-index" aria-hidden="true">06</p>
+            <h3>MCP 服务与多主题</h3>
+            <p>内置本机 MCP 服务（一键写入客户端配置、令牌轮换与项目推荐草稿），支持外部 MCP 凭据加密与 20+ 配色主题。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="getting-started" aria-labelledby="getting-started-title">
+      <h2 id="getting-started-title">开始使用</h2>
+      <div class="guide-grid">
+        <div>
+          <h3>macOS 桌面版</h3>
+          <p>支持 macOS 13 及以上系统的 Apple Silicon 和 Intel Mac。前往 <a href="https://github.com/fino-apps/skillhub/releases" target="_blank" rel="noopener">Release 页面</a> 下载 DMG 安装包，拖入「应用程序」即可。</p>
+          <ol class="step-list">
+            <li>在<strong>「技能库」</strong>按任务或关键词检索技能，点击名称查看说明和示例。</li>
+            <li>点击<strong>「添加到助手」</strong>，选择 AI 助手或项目并确认。</li>
+            <li>安装完成后复制示例到对应助手试用，或点击<strong>「检查技能」</strong>验证。</li>
+            <li>误移出的技能可从回收站恢复，更新前文件可在更新记录中回退。</li>
+          </ol>
+          <p class="subpage-note">数据路径：<code>~/Library/Application Support/skillhub/</code>；运行日志：<code>~/Library/Logs/skillhub/app.log</code>。</p>
+        </div>
+        <div>
+          <h3>本地源码运行</h3>
+          <p>也可以在本地直接启动前后端服务，或通过 Fino 重新生成契约代码。</p>
+          <div class="command-block light-code" aria-label="本地开发与测试命令">
+            <div class="code-bar">
+              <span>本地开发与验证</span>
+              <button type="button" data-copy hidden>复制命令</button>
+            </div>
+            <pre tabindex="0"><code># 后端测试
+cd backend &amp;&amp; go test ./...
+
+# 前端构建
+cd frontend &amp;&amp; npm run build
+
+# 契约重新生成
+fino build --output=. --targets=&lt;targets&gt;</code></pre>
+          </div>
+          <p class="subpage-note">更多细节请查看 SkillHub 仓库的 <a href="https://github.com/fino-apps/skillhub/blob/main/README.md" target="_blank" rel="noopener">README.md</a>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects section" id="docs" aria-labelledby="docs-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2 id="docs-title">文档与相关链接</h2>
+            <p class="section-subtitle">查看完整使用说明、界面预览、MCP 配置边界与源码仓库。</p>
+          </div>
+          <a class="button secondary" href="../">返回 Fino Apps 首页</a>
+        </div>
+
+        <div class="readme-banner">
+          <div>
+            <h3>SkillHub README（完整中文文档）</h3>
+            <p>包含功能全景、界面预览截图与 GIF、支持的 AI 助手清单、调用统计口径与本地开发说明。</p>
+          </div>
+          <div class="readme-banner-actions">
+            <a class="button primary" href="https://github.com/fino-apps/skillhub/blob/main/README.md" target="_blank" rel="noopener">打开 README.md <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="https://github.com/fino-apps/skillhub/blob/main/README.en.md" target="_blank" rel="noopener">README.en.md <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="doc-grid">
+          <a class="doc-card" href="https://github.com/fino-apps/skillhub/blob/main/docs/mcp.md" target="_blank" rel="noopener">
+            <strong>MCP 服务集成说明 ↗</strong>
+            <span>权限边界、Codex 配置校验、明文存储提醒及排查步骤。</span>
+          </a>
+          <a class="doc-card" href="https://github.com/fino-apps/skillhub/blob/main/deploy/desktop/README.md" target="_blank" rel="noopener">
+            <strong>桌面版构建文档 ↗</strong>
+            <span>macOS 桌面安装包（DMG）的本地构建与打包流程。</span>
+          </a>
+          <a class="doc-card" href="https://github.com/fino-apps/skillhub/releases" target="_blank" rel="noopener">
+            <strong>Releases 下载页 ↗</strong>
+            <span>获取最新版本 macOS Apple Silicon / Intel DMG 安装包。</span>
+          </a>
+          <a class="doc-card" href="https://github.com/fino-apps/skillhub/blob/main/LICENSE" target="_blank" rel="noopener">
+            <strong>开源协议（Apache 2.0）↗</strong>
+            <span>SkillHub 本体源码使用 Apache License 2.0；内置与导入技能归各自原作者所有。</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true">&gt;_</span> Fino Apps</a>
+      <div class="footer-links">
+        <a href="https://github.com/fino-apps/skillhub/blob/main/README.md">SkillHub README</a>
+        <a href="https://github.com/fino-apps/fino-dist/releases">Releases</a>
+        <a href="https://github.com/fino-apps">GitHub 组织</a>
+        <a href="../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <span class="sr-only" id="copy-status" role="status"></span>
+</body>
+</html>

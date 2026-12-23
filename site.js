@@ -2,14 +2,16 @@ const platformSelect = document.querySelector("#platform");
 const installPlatform = document.querySelector("#install-platform");
 const assetPlatform = document.querySelector("#asset-platform");
 
-function updatePlatform() {
-  installPlatform.textContent = platformSelect.value;
-  assetPlatform.textContent = `_${platformSelect.value}.tar.gz`;
-}
+if (platformSelect && installPlatform && assetPlatform) {
+  function updatePlatform() {
+    installPlatform.textContent = platformSelect.value;
+    assetPlatform.textContent = `_${platformSelect.value}.tar.gz`;
+  }
 
-platformSelect.addEventListener("change", updatePlatform);
-updatePlatform();
-platformSelect.closest("label").hidden = false;
+  platformSelect.addEventListener("change", updatePlatform);
+  updatePlatform();
+  platformSelect.closest("label").hidden = false;
+}
 
 const copyStatus = document.querySelector("#copy-status");
 
