@@ -49,6 +49,34 @@ if (demo?.showModal) {
     toggle.setAttribute("aria-label", preview.paused ? "播放预览" : "暂停预览");
   }
 
+  const picker = document.querySelector(".demo-picker");
+  if (picker) {
+    const choices = [...picker.querySelectorAll("button")];
+    let current = 0;
+
+    function select(index) {
+      if (index === current) return;
+      choices[current].setAttribute("aria-pressed", "false");
+      current = index;
+      const choice = choices[index];
+      const { video: name, preview: clip, duration } = choice.dataset;
+      choice.setAttribute("aria-pressed", "true");
+      open.href = new URL(name + ".mp4", open.href);
+      open.setAttribute("aria-label", `放大观看 ${choice.textContent}，${duration}`);
+      open.querySelector(".demo-badge span").textContent = duration;
+      preview.poster = new URL(name + ".webp", open.href);
+      preview.src = new URL(clip + ".mp4", open.href);
+      demo.setAttribute("aria-label", choice.textContent);
+      video.setAttribute("aria-label", choice.textContent);
+      video.poster = preview.poster;
+      syncPreview();
+    }
+
+    picker.hidden = false;
+    choices.forEach((choice, index) => choice.addEventListener("click", () => select(index)));
+    preview.addEventListener("ended", () => select((current + 1) % choices.length));
+  }
+
   toggle.hidden = false;
   preview.addEventListener("play", updateToggle);
   preview.addEventListener("pause", updateToggle);
@@ -65,7 +93,7 @@ if (demo?.showModal) {
     event.preventDefault();
     demo.showModal();
     preview.pause();
-    if (!video.src) video.src = open.href;
+    if (video.src !== open.href) video.src = open.href;
     video.currentTime = 0;
     video.play().catch(() => video.focus());
   });

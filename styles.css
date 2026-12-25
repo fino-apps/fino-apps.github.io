@@ -121,6 +121,18 @@ h1 { font-weight: 800; }
 .demo-toggle { left: .75rem; width: 2.5rem; }
 .demo-toggle[hidden], .demo-toggle.playing .play, .demo-toggle:not(.playing) .pause { display: none; }
 .demo-open:hover .demo-badge, .demo-toggle:hover, .demo-close:hover { background: var(--blue); }
+.demo-picker:not([hidden]) { display: flex; justify-content: center; gap: .4rem; margin-top: 1rem; }
+.demo-picker button {
+  border: 0;
+  border-radius: 999px;
+  padding: .5rem .75rem;
+  font: inherit;
+  font-size: .85rem;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+.demo-picker button:hover, .demo-picker button[aria-pressed="true"] { color: var(--blue); background: #e2edff; }
 .demo-dialog {
   width: min(92vw, 90rem, calc((100dvh - 7rem) * 16 / 9));
   max-width: none;
