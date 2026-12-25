@@ -5,6 +5,7 @@ Fino Apps 是 Fino 生态的 GitHub Pages 首页。网站介绍 Fino CLI 的下�
 - GitHub Pages 发布地址：[fino-apps.github.io](https://fino-apps.github.io/)
 - [Fino CLI 下载](https://github.com/fino-apps/fino-dist/releases)
 - [AI Skills 清单](skills/README.md)
+- 各产品的演示视频制作与更新统一使用 [product-demo-video](skills/product-demo-video/SKILL.md)
 - [开源宣传清单与文案草稿](docs/launch-playbook.md)
 - [AI 检索摘要 (`llms.txt`)](llms.txt)
 

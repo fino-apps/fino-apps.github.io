@@ -13,6 +13,7 @@
 | [web-design-guidelines](web-design-guidelines/SKILL.md) | UI 实现与无障碍审查 | `$web-design-guidelines 审查订单页面的表单和键盘交互` | [Vercel skill](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) / [界面规则](https://github.com/vercel-labs/web-interface-guidelines)，附离线快照 |
 | [vercel-react-best-practices](vercel-react-best-practices/SKILL.md) | 请求、包体积和 React 渲染性能 | `$vercel-react-best-practices 排查筛选输入卡顿` | [Vercel](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices)，React/Vite 客户端适配 |
 | [playwright](playwright/SKILL.md) | 浏览器操作、截图和 UI 流程验证 | `$playwright 验证筛选和详情返回流程` | [OpenAI](https://github.com/openai/skills/tree/main/skills/.curated/playwright)，含 [Microsoft](https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli) 材料 |
+| [product-demo-video](product-demo-video/SKILL.md) | 产品演示分镜、真实操作采集、视频制作与更新 | `$product-demo-video 为当前产品制作演示视频，展示核心操作和结果，生成官网预览` | 本仓库维护 |
 | [gh-fix-ci](gh-fix-ci/SKILL.md) | GitHub Actions 失败诊断与修复 | `$gh-fix-ci 检查 PR 123 的失败原因` | [OpenAI](https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci) |
 | [security-best-practices](security-best-practices/SKILL.md) | Go、JS/TS 的安全审查与安全默认值 | `$security-best-practices 审查上传鉴权与输入校验` | [OpenAI](https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices)，精简到项目常用栈 |
 | [security-threat-model](security-threat-model/SKILL.md) | 资产、信任边界、攻击路径与控制措施 | `$security-threat-model 分析登录和文件上传流程` | [OpenAI](https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model) |
