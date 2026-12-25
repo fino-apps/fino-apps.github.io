@@ -17,27 +17,50 @@ Fino CLI 基于 Protobuf 契约生成 Go 后端（`go/`、`backend/`）、前端
 
 ## 快速开始
 
-前提：安装 Go 1.25.13 或更新版本，并将 `fino` 二进制安装到 `$HOME/.local/bin`。
+按顺序执行，任何一步失败时停止并报告原因。
 
-```bash
-GOBIN="$HOME/.local/bin" go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0 &&
-GOBIN="$HOME/.local/bin" go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0 &&
-fino create &&
-cd hello-world &&
-fino doctor --targets=service &&
+### 1. 安装 Fino
+
+先检查 Go 版本，低于 1.25.13 或缺失时先[安装 Go](https://go.dev/doc/install)。将 `$HOME/.local/bin` 加入当前终端的 PATH。
+
+若 `fino version` 已成功，跳过 CLI 安装。否则用 `uname -sm` 识别平台，从 [Fino 最新发布页](https://github.com/fino-apps/fino-dist/releases/latest) 下载对应的 `.tar.gz` 和同名校验文件 `.tar.gz.sha256`。校验通过后解压，将可执行文件安装为 `$HOME/.local/bin/fino`，再运行 `fino version`。
+
+安装包后缀
+
+```
+Darwin arm64  → _darwin_arm64.tar.gz
+Darwin x86_64 → _darwin_amd64.tar.gz
+Linux x86_64  → _linux_amd64.tar.gz
+```
+
+### 2. 创建并构建
+
+在同一终端执行 `export GOBIN="$HOME/.local/bin"`，用 `go install` 安装缺失的插件。
+
+`google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0`
+`google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0`
+
+在空工作目录中执行
+
+```
+fino create
+cd hello-world
+fino doctor --targets=service
 fino build --targets=service
 ```
 
-启动生成的服务：
+### 3. 启动并验证
 
-```bash
-cd backend &&
-(test -f .env || cp .env.example .env) &&
-go build -o hello-world-server ./cmd/hello-world-server &&
-./hello-world-server
+在 `hello-world` 中启动服务。仅当 `backend/.env` 不存在时，从 `backend/.env.example` 复制。
+
+在另一个终端请求 [资源列表](http://localhost:31101/hello-world/v1/resources)。确认返回 HTTP 200 和 JSON 后，告知用户项目路径、访问地址和停止方式（Ctrl+C）。
+
+启动 Hello World
+
 ```
-
-默认验证地址：`http://localhost:31101/hello-world/v1/resources`
+cd backend
+go run ./cmd/hello-world-server
+```
 
 ## 内置核心 AI Skills
 

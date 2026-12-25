@@ -114,75 +114,55 @@
 
     <section class="section container" id="cli" aria-labelledby="cli-title">
       <h2 id="cli-title">快速开始</h2>
-      <p class="section-subtitle">在同一个终端完成以下三步，运行 Hello World 服务。</p>
+      <p class="ai-prompt">
+        让 AI 编程助手阅读本页，即可安装 Fino 并运行示例。
+        <button type="button" data-copy="请阅读 https://fino-apps.github.io/#cli 的「快速开始」，在本机安装 Fino，创建并启动 Hello World，实际请求接口验证结果。遇到错误请停下并说明原因。" hidden>复制提示词</button>
+      </p>
       <div class="start-row" id="install">
         <div>
-          <h3><span>01</span>下载与安装</h3>
-          <div class="download-actions">
-            <label class="platform" hidden>
-              <span class="sr-only">操作系统</span>
-              <select id="platform">
-                <option value="darwin_arm64">macOS · Apple 芯片</option>
-                <option value="darwin_amd64">macOS · Intel 芯片</option>
-                <option value="linux_amd64">Linux · x86-64</option>
-              </select>
-            </label>
-            <a class="button primary" href="https://github.com/fino-apps/fino-dist/releases" target="_blank" rel="noopener">下载 CLI <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开发布页）</span></a>
-          </div>
-          <p class="hint">在 Releases 中选择以 <code id="asset-platform">_darwin_arm64.tar.gz</code> 结尾的文件，然后在下载目录运行命令。</p>
-          <noscript><p class="hint">Intel Mac 和 Linux x86-64 分别用 <code>darwin_amd64</code> 和 <code>linux_amd64</code> 替换安装包后缀中的平台名和命令第一行的值。</p></noscript>
+          <h3><span>01</span>安装 Fino</h3>
+          <p>需要 <a href="https://go.dev/doc/install">Go 1.25.13 或更高版本</a>。将 <code>$HOME/.local/bin</code> 加入当前终端的 PATH。</p>
+          <p class="hint">已安装可跳过。用 <code>uname -sm</code> 识别平台，从 <a href="https://github.com/fino-apps/fino-dist/releases/latest">Fino 最新发布页</a> 下载对应安装包和同名 <code>.sha256</code> 文件。校验通过后解压，安装为 <code>$HOME/.local/bin/fino</code>，再运行 <code>fino version</code>。</p>
         </div>
-        <div class="command-block shell" aria-label="安装 Fino">
+        <div class="command-block shell">
           <div class="code-bar">
-            <span>Fino CLI</span>
-            <button type="button" data-copy hidden>复制命令</button>
+            <span>安装包后缀</span>
           </div>
-          <pre tabindex="0"><code>platform=<span id="install-platform">darwin_arm64</span>
-tar -xzf fino_*_"${platform}".tar.gz &amp;&amp;
-mkdir -p "$HOME/.local/bin" &amp;&amp;
-install -m 755 "fino_${platform}" "$HOME/.local/bin/fino" &amp;&amp;
-export PATH="$HOME/.local/bin:$PATH" &amp;&amp;
-<span>fino version</span></code></pre>
+          <pre tabindex="0"><code>Darwin arm64  → _darwin_arm64.tar.gz
+Darwin x86_64 → _darwin_amd64.tar.gz
+Linux x86_64  → _linux_amd64.tar.gz</code></pre>
         </div>
       </div>
       <div class="start-row" id="generate">
         <div>
           <h3><span>02</span>创建并构建</h3>
-          <p><a href="https://go.dev/doc/install">安装 Go</a> 1.25.13 或更新版本。进入工作目录，安装插件并生成示例服务。</p>
-          <p class="hint">项目默认带有 <a href="https://github.com/fino-apps/fino-apps.github.io/blob/main/skills/fino/SKILL.md">fino Skill</a>。构建后，在项目根目录向 Codex 提出需求。</p>
-          <blockquote><code>$fino</code> 给资源列表增加按名称筛选的功能，更新相关接口并验证结果。</blockquote>
+          <p>在同一终端执行 <code>export GOBIN="$HOME/.local/bin"</code>，用 <code>go install</code> 安装缺失的插件。</p>
+          <p class="hint"><code>google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0</code><br><code>google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0</code></p>
         </div>
-        <div class="command-block shell" aria-label="安装插件并生成服务">
+        <div class="command-block shell">
           <div class="code-bar">
-            <span>Hello World</span>
+            <span>在空工作目录中执行</span>
             <button type="button" data-copy hidden>复制命令</button>
           </div>
-          <pre tabindex="0"><code>GOBIN="$HOME/.local/bin" go install \
-  google.golang.org/protobuf/cmd/protoc-gen-go@v1.32.0 &amp;&amp;
-GOBIN="$HOME/.local/bin" go install \
-  google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.3.0 &amp;&amp;
-<span>fino create</span> &amp;&amp;
-cd hello-world &amp;&amp;
-<span>fino doctor</span> --targets=service &amp;&amp;
-<span>fino build</span> --targets=service</code></pre>
+          <pre tabindex="0"><code>fino create
+cd hello-world
+fino doctor --targets=service
+fino build --targets=service</code></pre>
         </div>
       </div>
       <div class="start-row" id="deploy">
         <div>
-          <h3><span>03</span>启动服务</h3>
-          <p>在 <code>hello-world/</code> 目录执行命令。启动后，<a href="http://localhost:31101/hello-world/v1/resources" target="_blank" rel="noopener">打开示例 API ↗</a> 查看资源列表。</p>
-          <p class="hint">按 <kbd>Ctrl+C</kbd> 停止服务。部署说明见 <code>deploy/compose/README.md</code>。</p>
+          <h3><span>03</span>启动并验证</h3>
+          <p>在 <code>hello-world</code> 中启动服务。仅当 <code>backend/.env</code> 不存在时，从 <code>backend/.env.example</code> 复制。</p>
+          <p class="hint">另开终端请求 <a href="http://localhost:31101/hello-world/v1/resources">资源列表 API</a>，确认返回 HTTP 200 和 JSON。按 <kbd>Ctrl+C</kbd> 停止服务。</p>
         </div>
-        <div class="command-block shell" aria-label="启动服务">
+        <div class="command-block shell">
           <div class="code-bar">
-            <span>hello-world-server</span>
+            <span>启动 Hello World</span>
             <button type="button" data-copy hidden>复制命令</button>
           </div>
-          <pre tabindex="0"><code>cd backend &amp;&amp;
-(test -f .env || cp .env.example .env) &amp;&amp;
-<span>go build</span> -o hello-world-server \
-  ./cmd/hello-world-server &amp;&amp;
-<span>./hello-world-server</span></code></pre>
+          <pre tabindex="0"><code>cd backend
+go run ./cmd/hello-world-server</code></pre>
         </div>
       </div>
     </section>

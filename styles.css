@@ -207,27 +207,6 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
 .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4.5rem); margin-top: 2rem; }
 .guide-grid h3 { margin-bottom: .65rem; }
 .guide-grid p { color: var(--muted); }
-.download-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .625rem; }
-.download-actions .button, .platform select {
-  height: 2.75rem;
-  padding: 0 .875rem;
-  border-radius: .5rem;
-  font-size: .9rem;
-  line-height: 1.4;
-}
-.download-actions .button { gap: .35rem; }
-.platform { max-width: 100%; }
-.platform select {
-  display: block;
-  appearance: none;
-  max-width: 100%;
-  padding-right: 2.25rem;
-  border: 1px solid #c9d1de;
-  color: var(--ink);
-  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23525d70' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right .7rem center / 1rem no-repeat;
-  cursor: pointer;
-}
-.platform select:hover { border-color: #8794a8; }
 .light-code { margin-top: 1rem; background: white; }
 .light-code .code-bar { background: #edf2f8; }
 .light-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -257,25 +236,25 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
 .workflow li::marker { color: var(--blue); font-size: .75em; }
 .home #cli { border-top: 1px solid var(--line); padding-block: clamp(2.75rem, 5vw, 4rem); }
 .home h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.ai-prompt { margin-top: .45rem; color: var(--muted); font-size: .875rem; }
+.ai-prompt [data-copy] { min-width: 0; border: 0; color: var(--blue); white-space: nowrap; }
 .start-row {
   display: grid;
-  align-items: start;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: clamp(2rem, 5vw, 5rem);
-  padding-top: 2.1rem;
+  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: 1.75rem;
 }
-.start-row + .start-row { border-top: 1px solid var(--line); margin-top: 2.1rem; }
-.start-row h3 { font-size: 1.22rem; margin-bottom: .85rem; }
-.start-row h3 span { color: var(--blue); font: 500 .95rem var(--mono); margin-right: .9rem; }
-.start-row p { overflow-wrap: anywhere; }
-.start-row blockquote { margin: .75rem 0 0; padding-left: 1rem; border-left: 2px solid #aac3fa; font-size: .94rem; line-height: 1.7; }
-.start-row blockquote code { color: var(--blue); }
+.start-row + .start-row { border-top: 1px solid var(--line); }
+.start-row:last-child { padding-bottom: 0; }
+.start-row h3 { font-size: 1.125rem; margin-bottom: .5rem; }
+.start-row h3 span { color: var(--blue); font: 500 .875rem var(--mono); margin-right: .75rem; }
+.start-row p { overflow-wrap: anywhere; font-size: .9375rem; }
+.start-row .hint { margin-top: .4rem; font-size: .85rem; }
 .shell { background: #f7f9fc; border-radius: .75rem; }
 .shell .code-bar { color: var(--muted); font-family: inherit; }
-.shell .code-bar span::before { content: ">_"; color: var(--blue); font: bold 1rem var(--mono); margin-right: .7rem; }
 .shell [data-copy] { border: none; min-width: 0; color: var(--blue); }
 .shell pre { padding: 1rem 1.15rem; font-size: .84rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
-.shell code span { color: var(--blue); }
 .showcase { padding-block: clamp(2.5rem, 4vw, 3.5rem); background: #f5f7fb; }
 .showcase .section-heading { align-items: center; }
 .project { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #d9e0ec; }
@@ -341,8 +320,7 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
 
 @media (max-width: 55rem) {
   .start-row, .hero-grid, .guide-grid, .feature-grid, .doc-grid { grid-template-columns: minmax(0, 1fr); }
-  .start-row { gap: 1.25rem; padding-top: 2rem; }
-  .start-row + .start-row { margin-top: 2rem; }
+  .start-row { gap: 1rem; padding-block: 1.5rem; }
 }
 @media (max-width: 55rem) and (max-height: 30rem) and (min-width: 44rem) {
   .demo-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-block: 1.75rem; }
@@ -364,9 +342,6 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
   .workflow article + article { border: 0; padding: 0; }
   .workflow h3 { font-size: 1.1rem; }
   .workflow ul { grid-column: 2; }
-  .start-row { gap: 1rem; padding-top: 1.6rem; }
-  .start-row + .start-row { margin-top: 1.6rem; }
-  .start-row h3 { font-size: 1.12rem; margin-bottom: .6rem; }
   .home .header-inner { min-height: 4rem; }
   .home nav { gap: 1.15rem; }
   .home nav a[href="#features"] { display: none; }
@@ -385,9 +360,6 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
   .home .wordmark img { width: 1.65rem; height: auto; }
   .home nav { gap: .85rem; }
   .home nav a { font-size: .85rem; }
-  .download-actions { gap: .5rem; }
-  .download-actions .button { padding-inline: .65rem; }
-  .platform select { padding-inline: .625rem 1.75rem; background-position: right .45rem center; }
   .shell pre { font-size: .79rem; padding: .85rem; }
   .shell .code-bar { padding: .15rem .8rem; }
   .hero-grid { gap: 1.35rem; padding-block: 1.9rem; }
