@@ -1,8 +1,8 @@
 # Fino Apps
 
-> 用 AI 和 Protobuf 契约搭建 Go 微服务的开发工具与生态项目。
+> 用 Proto 定义接口，Fino 自动生成 Go 微服务框架，开发者专注业务逻辑。
 
-Fino CLI 基于 Protobuf 契约生成 Go 后端（`go/`、`backend/`）、前端应用骨架和部署配置（`deploy/`），并随项目安装一套面向 AI 编程助手的 Skills（`.agents/skills` / `.claude/skills`）。
+Fino CLI 基于 Protobuf 契约生成 Go 后端（`go/`、`backend/`）、前端应用骨架和部署配置（`deploy/`）。默认的 fino Skill 引导 AI 编程助手遵循代码归属、构建和验证规则。
 
 ## 主要链接
 
