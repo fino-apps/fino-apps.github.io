@@ -32,5 +32,6 @@ ACTIONS
 tl.to('#desk',{scale:.94,opacity:0,duration:.35},DESK_OUT).fromTo('#finish',{y:24},{y:0,opacity:1,duration:.49},END_IN).to('#brand',{scale:1.034,duration:2.45},BRAND_IN)
 const main=tl
 caps.slice(0,-1).forEach(([a,b],i)=>{const v='#c'+i+' span';if(i===0){main.to(v,{opacity:0,y:-16,duration:.34},2.6);return}main.fromTo(v,{opacity:0,y:8},{opacity:1,y:0,duration:.19},a).to(v,{opacity:0,duration:.15},b-.15)})
+tl.seek(.001).seek(0) // Apply the zero-time setup before frame zero is captured.
 window.__timelines={tour:main}
 </script></body></html>

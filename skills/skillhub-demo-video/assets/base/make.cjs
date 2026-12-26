@@ -1,12 +1,12 @@
 const fs = require('node:fs')
 const {execFileSync} = require('node:child_process')
-const scenes = JSON.parse(fs.readFileSync('story.json', 'utf8'))
+const {title, scenes} = require('./story.json')
+const composition = require('./composition.cjs')
 const round = t => Math.round(t * 1000) / 1000
 const stamp = t => new Date(Math.round(t * 1000)).toISOString().slice(11,23).replace('.',',')
-const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const screens = new Map()
 const actions = []
-const caps = [[0,3,'一个 skillhub，管理所有 AI Skills']]
+const caps = [[0,3,title]]
 let time = 3
 function show(t,name) {
   if (!/^[\w-]+$/.test(name) || !fs.existsSync('assets/'+name+'.png')) throw Error('缺少界面图 '+name)
@@ -50,15 +50,7 @@ for (const [i,s] of scenes.entries()) {
 const duration=round(time+3)
 if (duration<30 || duration>60) throw Error('含首尾各 3 秒，共 '+duration+' 秒，请调整分镜到 30–60 秒')
 caps.push([time,duration,'skillhub · 让 AI 技能管理更简单'])
-const values = {
-  TOTAL_SECONDS:duration, DESKTOP_SECONDS:round(time+.4), DESK_OUT:round(time-.14),
-  END_IN:round(time+.06), BRAND_IN:round(time+.55),
-  ACTIONS:actions.join('\n'), TIMES:JSON.stringify(caps).replaceAll('<','\\u003c'),
-  SCREENS:[...screens].map(([n,id])=>`<img class="ui" id="${id}" src="assets/${n}.png">`).join('\n'),
-  CAPTIONS:caps.slice(0,-1).map(([a,b,c],i)=>`<div id="c${i}" class="clip caption" data-start="${a}" data-duration="${round(b-a)}" data-track-index="2"><span>${escape(c).replace('一个 skillhub，','一个 <b>skillhub</b>，')}</span></div>`).join('\n')
-}
-const template=fs.readFileSync('template.txt','utf8')
-const html=template.replace(/\b[A-Z_]{4,}\b/g,k=>values[k]??k)
+const html = composition(caps, screens, actions)
 for(const name of ['logo.png','gsap.min.js','score.wav']) fs.accessSync('assets/'+name)
 execFileSync('python3', ['music.py', 'assets/score.wav', 'assets/music.wav', String(duration)])
 fs.writeFileSync('tour.srt',caps.map(([a,b,c],i)=>[i+1,stamp(a)+' --> '+stamp(b),c,''].join('\n')).join('\n'))

@@ -9,7 +9,9 @@ sh scripts/new.sh /tmp/new-demo --recording
 cd /tmp/new-demo
 ```
 
-初始化优先读取随包的 `assets/project/assets/score.wav`，缺失时用 `SKILLHUB_VIDEO_ASSETS` 或本机完整安装包。首尾默认取仓库的 skillhub-usage.mp4 各 3 秒。独立安装或其他品牌用 `SKILLHUB_VIDEO_REFERENCE` 指定已确认的同版式母片，同时改首尾字幕。首尾文字已在原视频中，修改字幕不会改变品牌画面。
+初始化优先读取随包的 `assets/project/assets/score.wav`，缺失时用 `SKILLHUB_VIDEO_ASSETS` 或本机完整安装包。片头使用素材包中的无标题产品截图 `lib.png` 和原版动效。尾板默认取仓库 skillhub-usage.mp4 的最后 3 秒。独立安装或其他品牌用 `SKILLHUB_VIDEO_REFERENCE` 指定尾板来源，核对截图、品牌和尾板字幕。
+
+填写 `project.json` 顶层 `title`，保留首项 `{"id":"lead","duration":3}`。执行 `python3 scenes.py lead` 可预览片头。标题或截图改变时自动更新片头缓存。旧工程如果沿用已带文字的片头，先用新版初始化副本，迁移中段素材及分镜，避免标题叠字。
 
 在 `project.json` 中保留首尾两项，替换示例中段。每项的 `id` 对应 `scenes/<id>/`，`source` 相对该目录。使用 16:9 视频。先实录再定时长。
 

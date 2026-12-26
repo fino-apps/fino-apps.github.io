@@ -26,11 +26,13 @@ def seconds(stamp):
     return 3600*h + 60*m + s + ms/1000
 
 
-def subtitles(path, expected):
+def subtitles(path, expected, title):
     previous = 0
     for i, block in enumerate(path.read_text().strip().split('\n\n'), 1):
         lines = block.splitlines()
         check(len(lines) == 3 and lines[0] == str(i) and lines[2].strip(), f'字幕异常 {i}')
+        if i == 1 and title is not None:
+            check(lines[2] == title and title.strip(), '标题与首条字幕不一致，请重建')
         start, end = map(seconds, lines[1].split(' --> '))
         check(previous <= start < end and (i > 1 or start == 0), f'字幕时间异常 {i}')
         previous = end
@@ -40,7 +42,8 @@ def subtitles(path, expected):
 def project_duration():
     if Path('project.json').exists():
         rows = Path('build/timeline.txt').read_text().splitlines()
-        entries = json.loads(Path('project.json').read_text())['scenes']
+        project = json.loads(Path('project.json').read_text())
+        entries = project['scenes']
         ids = [e if isinstance(e, str) else e["id"] for e in entries]
         check([r.split()[2] for r in rows] == ids, '请先重建时间轴')
         previous = 0
@@ -48,18 +51,21 @@ def project_duration():
             start, end, name, *caption = row.split(maxsplit=3)
             shot = json.loads(Path('scenes', name, 'shot.json').read_text()) if isinstance(entry, str) else entry
             check(seconds(start) == previous and seconds(end) > previous, f'{name} 时间轴不连续')
-            check(''.join(caption) == shot.get('caption', '').strip(), f'{name} 字幕已修改，请重建')
+            text = project['title'] if name == 'lead' and 'title' in project else shot.get('caption', '')
+            check(''.join(caption) == text.strip(), f'{name} 字幕已修改，请重建')
             if 'duration' in shot:
                 check(abs(seconds(end)-previous-shot['duration']) <= 1/60, f'{name} 镜头时长不符')
             previous = seconds(end)
-        return previous, Path('build/demo.srt')
+        return previous, Path('build/demo.srt'), project.get('title')
     html = Path('index.html').read_text()
     expected = float(re.search(r'<main [^>]*data-duration="([\d.]+)"', html)[1])
     for path in re.findall(r'(?:src="|url\()(assets/[^")]+)', html):
         check(Path(path).is_file(), '缺少素材 '+path)
     music = re.search(r'<audio [^>]*src="([^"]+)"', html)[1]
     check(abs(duration(probe(music)[0])-expected) <= .02, '配乐时长不符')
-    return expected, Path('tour.srt')
+    story = Path('story.json')
+    config = json.loads(story.read_text()) if story.exists() else {}
+    return expected, Path('tour.srt'), config.get('title') if isinstance(config, dict) else None
 
 
 def video(path, expected, preview=False):
@@ -114,11 +120,11 @@ def main():
     args = parser.parse_args()
     if args.seconds is not None:
         check(args.srt and args.master, '独立验收需提供主片和 --srt')
-        expected, srt = args.seconds, args.srt
+        expected, srt, title = args.seconds, args.srt, None
     else:
-        expected, srt = project_duration()
+        expected, srt, title = project_duration()
     check(30 <= expected <= 60, '总时长超出 30–60 秒')
-    subtitles(args.srt or srt, expected)
+    subtitles(args.srt or srt, expected, title)
     if args.master:
         video(args.master, expected)
     if args.preview:

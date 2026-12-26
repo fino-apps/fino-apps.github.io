@@ -1,8 +1,9 @@
 {
+  "title": "",
   "classic": true,
   "music": "media/score.wav",
   "scenes": [
-    {"id": "lead", "source": "screen.mp4", "duration": 3, "caption": "一个 skillhub，管理所有 AI Skills"},
+    {"id": "lead", "duration": 3},
     {"id": "demo-action", "source": "screen.mp4", "caption": "替换为本期操作和可见结果"},
     {"id": "outro", "source": "screen.mp4", "duration": 3, "caption": "让 AI 技能管理更简单"}
   ]

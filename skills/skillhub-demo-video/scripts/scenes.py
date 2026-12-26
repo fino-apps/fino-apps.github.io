@@ -22,6 +22,20 @@ def frames(path):
     ]))
 
 
+def intro(title):
+    digest = hashlib.sha256(title.encode())
+    for name in ("intro.cjs", "composition.cjs", "template.txt", "assets/lib.png", "assets/gsap.min.js"):
+        digest.update(Path(name).read_bytes())
+    target = OUT / "lead.mp4"
+    stamp = target.with_suffix(".sha256")
+    if not target.exists() or not stamp.exists() or stamp.read_text() != digest.hexdigest():
+        subprocess.run(["node", "intro.cjs"], check=True)
+        if frames(target) != 3 * FPS:
+            raise ValueError("Expected a 3 second intro")
+        stamp.write_text(digest.hexdigest())
+    return target
+
+
 def render(name, shot):
     folder = Path("scenes") / name
     inputs = [folder / shot["source"]]
@@ -157,11 +171,19 @@ def main():
         parser.error("Use unique scene IDs with lowercase letters, digits, - or _")
     if args.scene and args.scene not in names:
         parser.error("Unknown scene: " + args.scene)
+    if "title" in project:
+        if names[0] != "lead" or entries[0] != {"id": "lead", "duration": 3}:
+            parser.error("Use a 3 second lead without a baked-in source or duplicate caption")
+        if not isinstance(project["title"], str) or not project["title"].strip():
+            parser.error("请在 project.json 填写本期 title")
     OUT.mkdir(exist_ok=True)
     clips = []
     previous = None
     for name, entry in zip(names, entries):
         if args.scene and name != args.scene:
+            continue
+        if name == "lead" and "title" in project:
+            clips.append((intro(project["title"]), project["title"]))
             continue
         shot = json.loads((Path("scenes") / name / "shot.json").read_text()) if isinstance(entry, str) else entry
         if "\n" in shot.get("caption", ""):
