@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><script src="assets/gsap.min.js"></script><style>
+*{box-sizing:border-box}body{margin:0;font:500 32px "PingFang SC",sans-serif;color:#142335}
+#tour{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 90% 60%,#def5ef,transparent 58%),linear-gradient(125deg,#dce9fc,#f6f9ff 60%)}
+#desk{position:absolute;left:160px;top:44px;width:1600px;height:900px;overflow:hidden;border-radius:26px;box-shadow:0 20px 55px #18315421,0 1px 5px #16314e28;background:white}
+#view{position:absolute;width:1280px;height:720px;transform-origin:0 0}
+#cam,#work,#app,#chat,.ui{position:absolute;inset:0;width:1280px;height:720px}
+#cam{transform-origin:0 0}#work{object-fit:cover;object-position:top left;width:1440px;height:900px}
+.ui,#app,#chat,#finish,#note,.caption span,#pulse,#ask,#answer,#send,#halo{opacity:0}
+#pointer{position:absolute;left:0;top:0;width:24px;height:32px;transform-origin:0 0}
+#pulse{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border:2px solid #1676fe;border-radius:100%;background:#1676fe25}
+#halo{position:absolute;left:304px;top:103px;width:356px;height:91px;border-radius:16px;border:2px solid #04b98e99;box-shadow:0 0 0 4px #04b98e13}
+.caption{position:absolute;top:975px;width:100%;text-align:center;font-size:43px;letter-spacing:1px;font-weight:600}.caption span{display:inline-block}
+#note{position:absolute;top:893px;right:192px;color:#586572;background:#ffffffef;border-radius:12px;padding:4px 14px;font-size:21px}
+#chat{background:white;left:280px;width:1000px;padding:34px 52px;font:500 23px "PingFang SC",sans-serif;color:#151c21}
+#box{position:absolute;left:70px;bottom:60px;width:855px;height:132px;border-radius:22px;border:1px solid #d5dadf;box-shadow:0 6px 26px #1835590d;padding:22px}
+#send{position:absolute;right:18px;bottom:14px;background:#111;color:white;border-radius:50%;width:40px;height:40px;text-align:center;line-height:38px;font-size:26px}
+#ask{position:absolute;right:76px;top:124px;background:#f0f3f5;border-radius:18px;padding:20px 26px}
+#answer{position:absolute;top:250px;left:75px;line-height:1.9}#answer b{color:#05765d;font-size:20px}#answer strong{font:600 30px Arial}
+#finish{position:absolute;inset:0;display:grid;place-content:center;text-align:center}#brand{display:flex;align-items:center;gap:26px;font:bold 125px Arial;letter-spacing:-5px}#finish p{font-size:51px;margin:36px 0 30px}#finish small{font:34px Arial;color:#245eab}
+#ask{max-width:740px;line-height:1.75;top:170px}#typed{line-height:1.55;font-size:21px}#box{height:154px}#chat{background:linear-gradient(white 96%,#f8f9fa)}
+#c0{top:46px;font-size:72px;line-height:100px;font-weight:650;letter-spacing:-1px}#c0 span{opacity:1}#c0 b{color:#1066cd;font:700 81px Arial;letter-spacing:-3px}
+#assist{position:absolute;left:34px;top:377px;width:159px;height:30px;background:#1879ee13;border:1px solid #1972e74a;opacity:0;border-radius:7px}
+#before{position:absolute;background:white;left:286px;top:8px;width:460px;height:391px}
+#one{position:absolute;top:10px;left:18px;background:white;font:600 19px/28px "PingFang SC",sans-serif}
+#marketCard{position:absolute;left:288px;top:59px;width:400px;height:157px;background:url(assets/work.png) -288px -217px/1440px 900px no-repeat}
+#mark{position:absolute;left:302px;top:102px;height:93px;width:360px;opacity:0;border:2px solid #068f72;border-radius:17px;background:#37c5950b}
+#features{position:absolute;top:245px;left:232px;display:flex;gap:14px;opacity:0}
+#features span{font-size:20px;font-weight:600;background:#eff6ff;color:#1152a1;border-radius:9px;padding:12px 25px;box-shadow:0 3px 14px #14334b16}
+#explain{position:absolute;left:680px;top:126px;opacity:0;font:600 19px "PingFang SC";color:#08705b}
+</style></head><body><main id="tour" data-composition-id="tour" data-width="1920" data-height="1080" data-start="0" data-duration="TOTAL_SECONDS" data-fps="60">
+<div class="clip" data-start="0" data-duration="DESKTOP_SECONDS" data-track-index="1" id="desktop"><div id="desk"><div id="view"><div id="cam">
+<img id="work" src="assets/work.png"><div id="before"><div id="one">已安装技能 (1)</div></div><div id="marketCard"></div><div id="mark"></div><div id="explain">官方原版</div><div id="app">SCREENS</div>
+<div id="chat">新建任务<div id="box"><span id="typed"></span><div id="send">↑</div></div><div id="ask">请使用「ego-browser」技能，先简要说明它能做什么，以及需要我提供哪些信息。暂时不要执行操作。</div></div>
+<div id="features"><span>操作审批</span><span>审计记录</span><span>结果验证</span></div><div id="pulse"></div><svg id="pointer" viewBox="0 0 24 32"><path d="M1 1L21 19H13L18 29L12 31L8 21L1 27Z" fill="#121619" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div></div><div id="note">安装演示</div></div>
+CAPTIONS
+<div id="finish"><div id="brand"><img src="assets/logo.png" width="145">skillhub</div><p>让 AI 技能管理更简单</p><small>fino-apps.github.io/skillhub</small></div>
+<audio id="background" class="clip" data-start="0" data-duration="TOTAL_SECONDS" data-track-index="3" src="assets/score.wav"></audio></main><script>
+const tl=gsap.timeline({paused:true}),caps=TIMES
+tl.set('#view',{scale:1.25},0)
+function move(t,d,x,y){tl.to('#pointer',{x,y,duration:d,ease:'power2.inOut'},t)}
+function tap(t,x,y){tl.fromTo('#pulse',{x,y,scale:.3,opacity:1},{opacity:0,scale:1.45,duration:.36,ease:'power1.out',immediateRender:false},t).to('#pointer',{scale:.8,duration:.08,yoyo:true,repeat:1},t)}
+function cam(t,d,k,x,y){tl.to('#cam',{scale:k,x:Math.min(0,Math.max(1280*(1-k),640-k*x)),y:Math.min(0,Math.max(720*(1-k),360-k*y)),duration:d,ease:'power2.inOut'},t)}
+let last;function page(t,id){if(last)tl.set('#'+last,{opacity:0},t);tl.set('#'+id,{opacity:1},t);last=id}
+page(0,'lib')
+tl.set('#app',{opacity:1},0).set('#desk',{y:118,scale:.935},0).set('#pointer',{x:480,y:337,opacity:0},0)
+
+tl.to('#desk',{scale:.964,duration:2.65,ease:'sine.inOut'},0).to('#desk',{scale:1,y:0,duration:.85,ease:'power2.inOut'},2.65)
+tl.to('#pointer',{opacity:1,duration:.38},3.18)
+tl.to('#app',{opacity:0,y:22,duration:.35},2.89)
+cam(3.12,1.58,1.61,390,219);move(3.26,1.28,569,156)
+tl.to('#mark',{opacity:1,duration:.28},4.52).to('#mark',{opacity:0,duration:.32},6.43)
+move(5.33,1.16,398,139)
+tl.to('#app',{opacity:1,y:0,duration:.41},6.69)
+cam(6.6,1.05,1.33,409,249);move(6.95,.74,111,157);tap(7.74,111,157);page(7.84,'rank')
+move(7.99,.78,339,104);cam(7.92,1.07,1.7,365,165);tap(8.81,339,104);page(8.87,'focus')
+for(let i=0;i<11;i++)page(9.03+i*.081,'type'+i)
+page(10,'result');move(10,1,871,206);cam(9.83,1.22,1.37,717,207);move(11.25,.62,1134,206);page(11.78,'hover');tap(11.95,1134,206)
+page(12.04,'preview');cam(11.98,.68,1.52,640,354);move(12.1,.64,862,287);tap(12.82,862,287);page(12.89,'vers')
+cam(12.86,.94,1.56,640,352);move(13.13,.77,620,295)
+page(14.08,'market');cam(14.03,.86,1.5,592,185);move(14.16,.85,536,102)
+tl.to('#features',{opacity:1,y:-8,duration:.32},14.6).to('#features',{opacity:0,duration:.25},16.52)
+move(15.21,1.15,667,107)
+cam(16.55,.61,1.53,640,358);page(16.78,'preview')
+move(16.69,.86,362,438);tap(17.59,362,438);page(17.67,'sel')
+move(17.79,1.03,838,554);tap(18.9,838,554);page(19.02,'installer')
+tl.to('#note',{opacity:1,duration:.22},18.66)
+move(19.12,.73,438,352);tap(19.94,438,352);page(20.02,'target')
+move(20.06,.77,834,520);page(20.8,'confirm');tap(20.88,834,520);page(20.98,'done')
+tl.to('#note',{opacity:0,duration:.23},21.79).to('#app',{opacity:0,y:25,duration:.38},21.85)
+cam(21.69,.86,1.61,390,219);move(21.54,1.02,516,152)
+tl.to('#marketCard',{y:158,duration:.77,ease:'power2.inOut'},22.61).to('#before',{opacity:0,duration:.29},23.36).set('#marketCard',{opacity:0},23.68)
+move(22.61,.78,532,312);move(23.62,.73,512,142)
+tl.to('#mark',{opacity:1,duration:.28},23.88).to('#explain',{opacity:1,duration:.28},23.88).to('#mark',{opacity:0,duration:.24},24.84).to('#explain',{opacity:0,duration:.24},24.84)
+tl.set('#mark',{y:158},25.1).set('#explain',{y:158,textContent:'市场增强版'},25.1).to('#mark',{opacity:1,duration:.27},25.12).to('#explain',{opacity:1,duration:.27},25.12)
+move(24.77,.81,547,312)
+tl.to('#mark,#explain',{opacity:0,duration:.3},26.54)
+page(26.8,'lib');tl.to('#app',{opacity:1,y:0,duration:.38},26.83)
+cam(26.66,.94,1.24,474,346);move(26.89,.8,99,487);tap(27.75,99,487);page(27.84,'newwb')
+move(27.95,.77,330,276);tap(28.8,330,276);page(28.89,'newwbdetail')
+cam(28.78,1.08,1.18,698,279)
+move(29.26,1.32,1188,239);tap(30.72,1188,239);page(30.8,'success')
+tl.to('#app',{opacity:0,y:32,duration:.36},31.87)
+cam(31.8,.87,1.03,623,350);move(31.7,1.14,88,140);tap(32.92,88,140)
+tl.to('#chat',{opacity:1,duration:.22},33)
+const q='请使用「ego-browser」技能，先简要说明它能做什么，以及需要我提供哪些信息。暂时不要执行操作。'
+move(33.05,.56,426,544);tap(33.66,426,544)
+tl.set('#typed',{textContent:q},33.74).to('#send',{opacity:1,duration:.15},33.78)
+move(33.92,.88,1168,626);tap(34.88,1168,626)
+tl.set('#typed',{textContent:''},34.95).to('#ask',{opacity:1,duration:.2},34.95).to('#pointer',{opacity:0,duration:.22},35.08)
+cam(34.86,.75,1.25,791,251)
+tl.to('#desk',{scale:.94,opacity:0,duration:.35},DESK_OUT).fromTo('#finish',{y:24},{y:0,opacity:1,duration:.49},END_IN).to('#brand',{scale:1.034,duration:2.45},BRAND_IN)
+const main=tl
+caps.slice(0,-1).forEach(([a,b],i)=>{const v='#c'+i+' span';if(i===0){main.to(v,{opacity:0,y:-16,duration:.34},2.6);return}main.fromTo(v,{opacity:0,y:8},{opacity:1,y:0,duration:.19},a).to(v,{opacity:0,duration:.15},b-.15)})
+window.__timelines={tour:main}
+</script></body></html>

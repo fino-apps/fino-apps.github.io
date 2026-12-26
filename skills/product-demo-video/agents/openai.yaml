@@ -1,4 +1,0 @@
-interface:
-  display_name: "产品演示视频"
-  short_description: "制作产品连续实录与功能概览，交付字幕、封面和官网轮播预览"
-  default_prompt: "用 $product-demo-video 为当前产品制作演示视频，按真实操作路径展示关键功能和结果，保留自然鼠标和原生界面反馈，按发布渠道导出成片。"

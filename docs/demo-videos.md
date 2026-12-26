@@ -1,6 +1,6 @@
 # 官网演示视频维护
 
-制作流程见 [product-demo-video](../skills/product-demo-video/SKILL.md)。本文中的资源路径相对于仓库根目录。更新前确认目标影片和原始工程，发布用的 MP4、字幕与封面无法完整还原剪辑工程。
+制作流程见 [skillhub-demo-video](../skills/skillhub-demo-video/SKILL.md)。本文中的资源路径相对于仓库根目录。更新前确认目标影片和原始工程，发布用的 MP4、字幕与封面无法完整还原剪辑工程。
 
 ## Fino · 首页单片
 

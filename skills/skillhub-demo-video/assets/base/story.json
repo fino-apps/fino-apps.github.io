@@ -1,0 +1,11 @@
+[
+  {"seconds": 4, "caption": "在总榜里发现社区技能。", "screen": "lib", "camera": [1.32,410,238], "click": [111,157], "result": "rank"},
+  {"seconds": 4, "caption": "点击搜索框，输入技能名。", "screen": "rank", "camera": [1.55,396,201], "click": [339,104], "result": "focus"},
+  {"seconds": 4, "caption": "搜索 ego-browser。", "screen": "focus", "typing": ["type0","type1","type2","type3","type4","type5","type6","type7","type8","type9","type10"], "result": "result"},
+  {"seconds": 4, "caption": "同名技能，先看发布来源。", "screen": "result", "camera": [1.37,717,207], "move": [870,206]},
+  {"seconds": 4, "caption": "打开官方仓库的预览。", "screen": "result", "click": [1134,206], "hover": "hover", "result": "preview"},
+  {"seconds": 4, "caption": "展开来源版本，核对这次导入的代码。", "screen": "preview", "camera": [1.5,640,358], "click": [862,287], "result": "vers"},
+  {"seconds": 3, "caption": "选择需要的技能目录。", "screen": "vers", "click": [625,277], "result": "preview"},
+  {"seconds": 4, "caption": "勾选官方仓库中的技能。", "screen": "preview", "click": [362,438], "result": "sel"},
+  {"seconds": 3, "caption": "确认无误，再选择添加方式。", "screen": "sel", "camera": [1.45,640,390], "move": [838,553]}
+]

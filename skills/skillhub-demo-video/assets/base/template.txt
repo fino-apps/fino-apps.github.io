@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><script src="assets/gsap.min.js"></script><style>
+*{box-sizing:border-box}body{margin:0;font:500 32px "PingFang SC",sans-serif;color:#142335}
+#tour{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 90% 60%,#def5ef,transparent 58%),linear-gradient(125deg,#dce9fc,#f6f9ff 60%)}
+#desk{position:absolute;left:160px;top:44px;width:1600px;height:900px;overflow:hidden;border-radius:26px;box-shadow:0 20px 55px #18315421,0 1px 5px #16314e28;background:white}
+#view{position:absolute;width:1280px;height:720px;transform-origin:0 0}
+#cam,#app,.ui{position:absolute;inset:0;width:1280px;height:720px}
+#cam{transform-origin:0 0}
+.ui,#finish,.caption span,#pulse,#pointer{opacity:0}.caption{white-space:nowrap}
+#pointer{position:absolute;left:0;top:0;width:24px;height:32px;transform-origin:0 0}
+#pulse{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border:2px solid #1676fe;border-radius:100%;background:#1676fe25}
+.caption{position:absolute;top:975px;width:100%;text-align:center;font-size:43px;letter-spacing:1px;font-weight:600}.caption span{display:inline-block}
+#finish{position:absolute;inset:0;display:grid;place-content:center;text-align:center}#brand{display:flex;align-items:center;gap:26px;font:bold 125px Arial;letter-spacing:-5px}#finish p{font-size:51px;margin:36px 0 30px}#finish small{font:34px Arial;color:#245eab}
+#c0{top:46px;font-size:72px;line-height:100px;font-weight:650;letter-spacing:-1px}#c0 span{opacity:1}#c0 b{color:#1066cd;font:700 81px Arial;letter-spacing:-3px}
+</style></head><body><main id="tour" data-composition-id="tour" data-width="1920" data-height="1080" data-start="0" data-duration="TOTAL_SECONDS" data-fps="60">
+<div class="clip" data-start="0" data-duration="DESKTOP_SECONDS" data-track-index="1" id="desktop"><div id="desk"><div id="view"><div id="cam">
+<div id="app">SCREENS</div>
+<div id="pulse"></div><svg id="pointer" viewBox="0 0 24 32"><path d="M1 1L21 19H13L18 29L12 31L8 21L1 27Z" fill="#121619" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div></div></div>
+CAPTIONS
+<div id="finish"><div id="brand"><img src="assets/logo.png" width="145">skillhub</div><p>让 AI 技能管理更简单</p><small>fino-apps.github.io/skillhub</small></div>
+<audio id="background" class="clip" data-start="0" data-duration="TOTAL_SECONDS" data-track-index="3" src="assets/music.wav"></audio></main><script>
+const tl=gsap.timeline({paused:true}),caps=TIMES
+tl.set('#view',{scale:1.25},0)
+function move(t,d,x,y){tl.to('#pointer',{x,y,duration:d,ease:'power2.inOut'},t)}
+function tap(t,x,y){tl.fromTo('#pulse',{x,y,scale:.3,opacity:1},{opacity:0,scale:1.45,duration:.36,ease:'power1.out',immediateRender:false},t).to('#pointer',{scale:.8,duration:.08,yoyo:true,repeat:1},t)}
+function cam(t,d,k,x,y){tl.to('#cam',{scale:k,x:Math.min(0,Math.max(1280*(1-k),640-k*x)),y:Math.min(0,Math.max(720*(1-k),360-k*y)),duration:d,ease:'power2.inOut'},t)}
+let last;function page(t,id){if(last)tl.set('#'+last,{opacity:0},t);tl.set('#'+id,{opacity:1},t);last=id}
+tl.set('#app',{opacity:1},0).set('#desk',{y:118,scale:.935},0).set('#pointer',{x:480,y:337,opacity:0},0)
+tl.to('#desk',{scale:.964,duration:2.65,ease:'sine.inOut'},0).to('#desk',{scale:1,y:0,duration:.85,ease:'power2.inOut'},2.65)
+tl.to('#pointer',{opacity:1,duration:.38},3.18)
+ACTIONS
+tl.to('#desk',{scale:.94,opacity:0,duration:.35},DESK_OUT).fromTo('#finish',{y:24},{y:0,opacity:1,duration:.49},END_IN).to('#brand',{scale:1.034,duration:2.45},BRAND_IN)
+const main=tl
+caps.slice(0,-1).forEach(([a,b],i)=>{const v='#c'+i+' span';if(i===0){main.to(v,{opacity:0,y:-16,duration:.34},2.6);return}main.fromTo(v,{opacity:0,y:8},{opacity:1,y:0,duration:.19},a).to(v,{opacity:0,duration:.15},b-.15)})
+window.__timelines={tour:main}
+</script></body></html>

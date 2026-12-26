@@ -1,0 +1,4 @@
+interface:
+  display_name: "skillhub 产品演示视频"
+  short_description: "按 30–60 秒经典浅色母版，制作产品演示、局部重录和官网预览"
+  default_prompt: "用 $skillhub-demo-video 制作本期演示，沿用经典浅色母版，展示操作前、关键交互与实际结果，交付成片、字幕、首帧封面和静音预览。"
