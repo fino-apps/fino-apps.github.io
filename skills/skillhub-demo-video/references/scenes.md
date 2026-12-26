@@ -1,37 +1,56 @@
 # 实录分镜工程
 
-把 `scripts/scenes.py` 复制到工程根目录。在该目录运行命令，需要 Python 3、FFmpeg 和 ffprobe。输入使用 16:9 视频，输出为 1920×1080、60 fps。工程只混入配置的背景音乐，忽略录屏原声。
+## 新片
 
-## 快速修改
+需要 Python 3、FFmpeg、ffprobe、Node.js 和 Playwright Chromium。让工程目录能解析 `playwright`，也可用 `NODE_PATH` 指向既有 node_modules。使用系统 Chrome 时设置 `HYPERFRAMES_BROWSER_PATH`。从技能目录执行：
 
-1. 在 `build/timeline.txt` 找到镜头 ID。修改 `scenes/<ID>/shot.json`，保留原始录屏。
-2. 运行 `python3 scenes.py return` 单独预览示例镜头，打开 `build/return.mp4` 检查。
-3. 运行 `python3 scenes.py` 更新全片。未变的镜头复用缓存，合并时直接复制视频流。修改字幕或顺序不会重编码画面。
-
-完整导出包含 `build/silent.mp4`、独立字幕 `build/demo.srt` 和时间表 `build/timeline.txt`。指定配乐时另有 `build/demo.mp4`，配乐随成片时长循环或截短，结尾淡出。交付前检查音轨和所有改动处的前后接点。
-
-## 工程结构
-
-`project.json` 按播放顺序列出镜头。可调整顺序、移除或新增 ID。每个 ID 对应独立目录，使用小写字母、数字、短横线或下划线，保留名为 `demo` 和 `silent`。没有配乐时省略 `music`。
-
-```json
-{
-  "music": "media/music.wav",
-  "scenes": ["return", "review", "finish"]
-}
+```sh
+sh scripts/new.sh /tmp/new-demo --recording
+cd /tmp/new-demo
 ```
 
-`scenes/return/shot.json` 的裁剪起止点使用本段原视频的秒数，包含起点、不含终点。省略两项时使用整段。每段字幕自动覆盖该段，省略 `caption` 可留空。
+初始化优先读取随包的 `assets/project/assets/score.wav`，缺失时用 `SKILLHUB_VIDEO_ASSETS` 或本机完整安装包。首尾默认取仓库的 skillhub-usage.mp4 各 3 秒。独立安装或其他品牌用 `SKILLHUB_VIDEO_REFERENCE` 指定已确认的同版式母片，同时改首尾字幕。首尾文字已在原视频中，修改字幕不会改变品牌画面。
+
+在 `project.json` 中保留首尾两项，替换示例中段。每项的 `id` 对应 `scenes/<id>/`，`source` 相对该目录。使用 16:9 视频。先实录再定时长。
 
 ```json
-{
-  "source": "screen.mp4",
-  "pointer": "pointer.txt",
-  "in": 0.2,
-  "out": 5.6,
-  "caption": "回到 hello-world，点击右上角的「AI 推荐」"
-}
+{"id":"ranking","source":"screen.mp4","in":0.2,"out":4.1,"duration":4,"caption":"展开技能，查看调用来源"}
 ```
+
+`in`、`out` 是素材时间，单位秒，含起点、不含终点。先裁剪再适配可选的 `duration`。过短补末帧，过长截尾，不自动加速。检查动作、反馈和阅读时间，长等待应在原素材中分段剪掉。
+
+## Web 采集
+
+在工程内写本期操作脚本。为独立 Chromium 页面设置 1280×720 CSS 视口、DPR 2、经典浅色。先完成导航和演示数据准备。以下代码放在已有页面的异步函数内：
+
+```js
+const {scene, click, visible, hold} = await require('./capture.cjs')(page)
+await scene('ranking', async () => {
+  await click(page.getByRole('button', {name:'展开 fino 明细'}))
+  await visible(page.getByText('按模型分布', {exact:true}).first())
+  await hold(1800)
+})
+```
+
+同一页面连续调用 `scene`，可用 `move(locator)`、`scrollTo(locator)` 和 `type(locator, text)`。每次只更新对应的 screen.mp4 和 capture.json。先将目标滚入视口，停稳再点击。录制器按 Chromium 实际帧时间采样到 60 fps，在页面叠加鼠标，勿再配置 pointer。整页导航后重新初始化，跨应用和已有系统指针的画面直接使用原生录屏。录制失败保留 take 目录供本地排查，交付时排除。
+
+## 合成和验收
+
+```sh
+python3 scenes.py ranking  # 单镜头原画，按实际 ID 替换
+python3 scenes.py
+python3 validate.py build/demo.mp4
+sh web-assets.sh build/demo.mp4 build/preview.mp4 build/poster.webp
+python3 validate.py build/demo.mp4 --preview build/preview.mp4 --poster build/poster.webp
+```
+
+新片以 project.json 为唯一分镜和字幕来源。先看 build/timeline.txt，重新录制时恢复该镜头前的应用状态。相邻采集坐标偏差超过 4 CSS 像素会提示复核，裁剪后需人工检查实际接点。复用未变镜头的编码缓存，完整合成时重绘经典外框和中段字幕，导出 build/demo.mp4、build/demo.srt。build/silent.mp4 是包装前的中间文件。忽略录屏原声，按实际配乐长度保留首尾并交叉淡化，试听接缝。配乐过短时另备授权音轨。
+
+仅有交付文件时，用 `python3 scripts/validate.py master.mp4 --seconds 57 --srt demo.srt --preview preview.mp4 --poster poster.webp`，将 57 换为分镜计划时长。检查器在产品窗口内检测静止，排除字幕带。黑场、长静止和音量需结合真实播放复核。发布使用独立文件名，首次导出后换新路径，避免覆盖已确认版本。
+
+## 兼容已有工程
+
+老工程继续用字符串 ID 列表和 `scenes/<id>/shot.json`，保留已有后期脚本。升级时一起复制 scenes.py、music.py、validate.py。未开启 classic 时不会自动加框或烧录字幕，需校验后期输出的最终主片。ID 仅用小写字母、数字、短横线和下划线，保留 demo、silent、classic。
 
 - 替换画面时把新视频放入本段目录，更新 `source` 并检查裁剪范围。如果录屏已有指针，删除 `pointer` 字段。重新录制要保留上一段的结束状态和下一段的起始状态。
 - 仅替换局部时，将原镜头拆为前段、替换段、后段，按顺序列入工程。前后段可通过 `../return/screen.mp4` 和 `../return/pointer.txt` 引用同一素材，分别设置裁剪点。

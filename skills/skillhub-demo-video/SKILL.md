@@ -5,7 +5,7 @@ description: 为 skillhub、Fino 等产品制作、重剪或验证宣传片和�
 
 # skillhub 产品演示
 
-以 [制作规范](references/production.md)、[分镜](assets/project/STORYBOARD.md)、[逐句字幕](assets/project/tour.srt) 和 [逐帧工程](assets/project/template.txt) 为共同基准。用户本次明确修改的部分优先，其他部分保持模板。只改指定段落时锁定已认可的其余镜头与配乐。仅需方案时，按[分镜示例](references/examples.md)交付时间、操作、字幕、来源四列，不渲染。
+先读[制作规范](references/production.md)中的系列锁定与动态验收。用户明确的变更优先。仅需方案时，按[分镜示例](references/examples.md)交付时间、操作、字幕、来源四列，不渲染。需要比对原片时再读[原片分镜](assets/project/STORYBOARD.md)、[字幕](assets/project/tour.srt)和[逐帧工程](assets/project/template.txt)。
 
 ## 固定形式
 
@@ -14,19 +14,15 @@ description: 为 skillhub、Fino 等产品制作、重剪或验证宣传片和�
 3. 产品交互是主体。保留鼠标移入、悬停、点击、状态变化和最终反馈。技术差异最多占 4 秒。一个动作对应一个明确结果。结尾停在可验证的使用动作，接 3 秒品牌尾板。
 4. 新主题沿用节奏、视角、配色和动作语言，替换应用、数据、字幕与证据。只有双版本题材才展示两个版本。没有实际版本差异时用真实的使用前后变化，不能编造差异、安装成功或 AI 回复。
 
-## 系列一致性
-
-40 秒仅是参考片。先确定操作和结果的可读时长，再定总长。每期必须执行制作规范里的「系列锁定与交互转场」和「动态验收」。固定外框、背景、首尾版式、字体、字幕基线、指针、点击反馈和缓动。不要为单集另起视觉风格。看真实播放验证连续性，静帧仅用于检查构图。
-
 ## 选择工程
 
-- 优先延续已有工程。实录分镜以 `project.json` 为入口，按[实录分镜说明](references/scenes.md)用 [scenes.py](scripts/scenes.py) 局部重录、复用缓存并合成。先看 `build/timeline.txt`，只重做受影响的镜头，复查前后接点。该流程用 ffprobe 和 FFmpeg 验收，无需生成 HyperFrames 工程。
-- 新片或 HyperFrames 工程按[新片与复刻流程](references/workflow.md)处理。先确认真实操作路径和产品素材，再初始化副本。网站采集与合成分别按可用的 website-to-hyperframes、hyperframes 技能执行。
-- 真实操作优先连续录屏。Web 使用 Playwright 独立会话，固定窗口和缩放。按实录时间戳剪短等待，保留原生焦点与反馈。缺失光标时按真实事件坐标及热点还原，避免双指针。移动端保留触控和安全区，CLI 与 API 展示最小输入和可回读的结果。
+- 已有工程优先沿用。先看时间轴，只改指定镜头，复查前后接点，保留其余画面和配乐。
+- 新的产品操作演示默认使用[实录分镜](references/scenes.md)。在技能目录执行 `sh scripts/new.sh <新目录> --recording`，以 `project.json` 管理操作和字幕。Web 使用 Playwright 独立会话，移动端保留触控和安全区，CLI 与 API 展示最小输入和可回读的结果。
+- 概念动画、状态重演、已有 HyperFrames 工程按[动画与复刻流程](references/workflow.md)处理。新模板运行 `sh scripts/new.sh <新目录>`，编辑 `story.json`。仅复刻 WorkBuddy 原片时追加 `--reference`。网站采集与合成分别按可用的 website-to-hyperframes、hyperframes 技能执行。
+- 保持同系列外框、背景、字体、字幕基线、指针、点击反馈和缓动。不要依赖历史临时目录或把旧案例专用素材打入新工程。
 
-## 执行
+## 验收和交付
 
-- 仅新建模板工程时运行 `sh scripts/new.sh <新目录>`，在副本中按镜头编辑 story.json。只有复刻原片时追加 --reference。渲染前后运行 scripts/validate.py。工程文件、制作命令、音乐、采集及验收见制作规范。不要依赖历史临时目录。工程中 WorkBuddy 截图和提问仅用于本案例。
 - 对写入、安装、发送使用隔离演示数据。隐藏私人路径、通知、账号和密钥。不要把演示响应描述为真实执行。原始桌面截图仅留在本地工程，不随官网发布。
-- 使用 [web-assets.sh](scripts/web-assets.sh) 从主片生成预览和封面。只在用户要求时更新网站资源，复用现有播放器，验证手动选片、首尾轮播、减少动态效果偏好和弹窗关闭后的恢复。
+- 使用 [validate.py](scripts/validate.py) 检查最终交付的主片，按制作规范回放，不能仅凭静帧或帧率判断流畅。使用 [web-assets.sh](scripts/web-assets.sh) 从主片生成预览和封面。只在用户要求时更新网站资源，复用现有播放器，在仓库根目录运行 `node skills/skillhub-demo-video/scripts/check-site.cjs` 验证轮播、减少动态效果偏好和弹窗恢复。
 - 交付 MP4、SRT、首帧 WebP、静音预览和可编辑工程。验证后再替换目标。新片使用独立文件名，保留已有视频。官网更新时核对预览、弹窗、时长与无障碍文字。报告实际验证结果、模拟范围及任何与母版的偏差。

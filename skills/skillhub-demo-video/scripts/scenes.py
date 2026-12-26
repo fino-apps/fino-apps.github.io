@@ -40,7 +40,14 @@ def render(name, shot):
     if start < 0 or (end is not None and end <= start):
         raise ValueError(f"{name}: invalid trim range")
     filters += f",trim=start={start}" + (f":end={end}" if end is not None else "")
-    filters += ",setpts=PTS-STARTPTS,format=yuv420p"
+    filters += ",setpts=PTS-STARTPTS"
+    if "duration" in shot:
+        count = round(shot["duration"] * FPS)
+        if count < 1:
+            raise ValueError(f"{name}: invalid duration")
+        # Trim source before padding: never borrow the next interaction.
+        filters += f",tpad=stop_mode=clone:stop={count},trim=end_frame={count}"
+    filters += ",format=yuv420p"
     digest = hashlib.sha256(filters.encode())
     for file in inputs + ([pointer] if shot.get("pointer") else []):
         with file.open("rb") as stream:
@@ -55,7 +62,7 @@ def render(name, shot):
     ffmpeg(*(arg for file in inputs for arg in ("-i", file)), "-filter_complex", filters,
            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "15",
            "-threads", "6", "-bf", "0", "-video_track_timescale", "60000", tmp)
-    if not frames(tmp):
+    if not tmp.stat().st_size or not frames(tmp):
         raise ValueError(f"{name}: no frames")
     tmp.replace(target)
     stamp.write_text(digest.hexdigest())
@@ -68,11 +75,33 @@ def timestamp(n):
     return f"{minutes // 60:02}:{minutes % 60:02}:{seconds:02},{ms:03}"
 
 
+def classic(clips, lengths):
+    subprocess.run(["node", "frames.cjs"], check=True)
+    start, stop = lengths[0], sum(lengths[:-1])
+    layers = [f"file '{path.stem}.png'\nduration {n/FPS:.9f}\n"
+              for (path, _), n in zip(clips[1:-1], lengths[1:-1])]
+    (OUT / "layers.txt").write_text("".join(layers))
+    graph = (
+        "[0:v]split=3[a][b][c];"
+        f"[a]trim=end_frame={start},setpts=PTS-STARTPTS[first];"
+        f"[b]trim=start_frame={start}:end_frame={stop},setpts=PTS-STARTPTS,"
+        "scale=1600:900:flags=lanczos,setsar=1,pad=1920:1080:160:44[screen];"
+        "[screen][1:v]overlay=0:0[mid];"
+        f"[c]trim=start_frame={stop},setpts=PTS-STARTPTS[last];"
+        "[first][mid][last]concat=n=3:v=1:a=0,settb=1/60,setpts=N[v]"
+    )
+    ffmpeg("-i", OUT / "silent.mp4", "-f", "concat", "-safe", "0", "-i", OUT / "layers.txt",
+           "-filter_complex", graph, "-map", "[v]", "-c:v", "libx264", "-preset", "veryfast",
+           "-crf", "15", "-r", "60", OUT / "classic.mp4")
+    return OUT / "classic.mp4"
+
+
 def assemble(project, clips):
-    timeline, captions, playlist = [], [], []
+    timeline, captions, playlist, lengths = [], [], [], []
     total = 0
     for path, caption in clips:
         count = frames(path)
+        lengths.append(count)
         start, stop = timestamp(total), timestamp(total + count)
         timeline.append(f"{start}  {stop}  {path.stem}  {caption}\n")
         if caption:
@@ -80,21 +109,37 @@ def assemble(project, clips):
         playlist.append(f"file '{path.name}'\nduration {count / FPS:.9f}\n")
         total += count
     (OUT / "timeline.txt").write_text("".join(timeline))
-    (OUT / "demo.srt").write_text("".join(captions))
+    (OUT / "demo.srt").write_text("".join(captions).rstrip("\n") + "\n")
     listing = OUT / "clips.txt"
     listing.write_text("".join(playlist))
     silent = OUT / "silent.mp4"
     ffmpeg("-f", "concat", "-i", listing, "-c", "copy", "-movflags", "+faststart", silent)
     if frames(silent) != total:
         raise ValueError("Unexpected frame count after concatenation")
+    if project.get("classic"):
+        silent = classic(clips, lengths)
+        if frames(silent) != total:
+            raise ValueError("Classic frame count mismatch")
     if project.get("music"):
-        duration = total / FPS
-        fade = min(2, duration)
-        ffmpeg("-i", silent, "-stream_loop", "-1", "-i", project["music"],
-               "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
-               "-b:a", "192k", "-af", f"afade=t=out:st={duration-fade}:d={fade}",
-               "-t", str(duration), "-movflags", "+faststart", OUT / "demo.mp4")
+        from music import prepare
+        prepare(project["music"], OUT / "music.wav", total / FPS)
+        ffmpeg("-i", silent, "-i", OUT / "music.wav", "-map", "0:v", "-map", "1:a",
+               "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+               OUT / "demo.mp4")
     print(f"{total} frames, {total / FPS:.3f}s")
+
+
+def check_join(name, shot, previous):
+    path = Path("scenes", name, "capture.json")
+    if not path.exists():
+        return None
+    capture = json.loads(path.read_text())
+    if previous and max(abs(a-b) for a, b in zip(previous, capture["entry"])) > 4:
+        print(f"复核 {name} 的指针衔接：{previous} → {capture['entry']}")
+    if "in" in shot or "out" in shot or round(shot.get("duration", 60)*FPS) < capture["frames"]:
+        print(f"复核 {name} 裁剪后的首尾位置")
+        return None
+    return capture["exit"]
 
 
 def main():
@@ -102,17 +147,26 @@ def main():
     parser.add_argument("scene", nargs="?", help="render only this scene")
     args = parser.parse_args()
     project = json.loads(Path("project.json").read_text())
-    names = project["scenes"]
+    entries = project["scenes"]
+    names = [entry if isinstance(entry, str) else entry["id"] for entry in entries]
+    if project.get("classic") and (len(names) < 3 or any(isinstance(e, str) for e in entries)):
+        parser.error("Classic projects need inline intro, action and outro scenes")
     if not names or len(set(names)) != len(names) or not all(
-        re.fullmatch(r"[a-z0-9_-]+", n) and n not in ("demo", "silent") for n in names
+        re.fullmatch(r"[a-z0-9_-]+", n) and n not in ("demo", "silent", "classic") for n in names
     ):
         parser.error("Use unique scene IDs with lowercase letters, digits, - or _")
     if args.scene and args.scene not in names:
         parser.error("Unknown scene: " + args.scene)
     OUT.mkdir(exist_ok=True)
     clips = []
-    for name in ([args.scene] if args.scene else names):
-        shot = json.loads((Path("scenes") / name / "shot.json").read_text())
+    previous = None
+    for name, entry in zip(names, entries):
+        if args.scene and name != args.scene:
+            continue
+        shot = json.loads((Path("scenes") / name / "shot.json").read_text()) if isinstance(entry, str) else entry
+        if "\n" in shot.get("caption", ""):
+            parser.error(f"{name}: use a single-line caption")
+        previous = check_join(name, shot, previous)
         clips.append((render(name, shot), shot.get("caption", "")))
     if args.scene:
         print(clips[0][0])

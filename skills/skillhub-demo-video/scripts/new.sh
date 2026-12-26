@@ -7,15 +7,30 @@ if [ ! -d "$media" ]; then
   media="${SKILLHUB_VIDEO_ASSETS:-$HOME/.codex/skills/skillhub-demo-video/assets/project/assets}"
 fi
 test -f "$media/score.wav" || { echo "请将 SKILLHUB_VIDEO_ASSETS 指向完整母版的 assets 目录" >&2; exit 1; }
+media=$(cd "$media" && pwd)
 case "${2:-}" in
+  --recording)
+    ref=${SKILLHUB_VIDEO_REFERENCE:-"$root/../../assets/videos/skillhub-usage.mp4"}
+    test -f "$ref" || { echo "请用 SKILLHUB_VIDEO_REFERENCE 指定首尾各 3 秒的已确认母片" >&2; exit 1; }
+    ref=$(cd "$(dirname "$ref")" && pwd)/$(basename "$ref")
+    mkdir "$dest"
+    cd "$dest"
+    mkdir -p media scenes/lead scenes/outro
+    for f in scenes.py validate.py music.py capture.cjs web-assets.sh; do cp "$root/scripts/$f" .; done
+    cp "$root"/assets/recording/* "$root/assets/base/template.txt" .
+    cp "$media/score.wav" media/
+    ffmpeg -v error -i "$ref" -an -t 3 -c:v libx264 -crf 12 scenes/lead/screen.mp4
+    ffmpeg -v error -sseof -3 -i "$ref" -an -c:v libx264 -crf 12 scenes/outro/screen.mp4
+    exit 0 ;;
   '') folder=base; files=story.json ;;
   --reference) folder=project; files=STORYBOARD.md ;;
-  *) echo '用法 new.sh 新目录 [--reference]' >&2; exit 2 ;;
+  *) echo '用法 new.sh 新目录 [--recording|--reference]' >&2; exit 2 ;;
 esac
 mkdir "$dest"
 cp "$root/assets/project/hyperframes.json" "$dest/"
 for f in template.txt make.cjs "$files"; do cp "$root/assets/$folder/$f" "$dest/"; done
 if [ "$folder" = base ]; then
+  cp "$root/scripts/music.py" "$dest/"
   mkdir "$dest/assets"
   for f in logo.png gsap.min.js score.wav lib.png rank.png focus.png type0.png type1.png type2.png type3.png type4.png type5.png type6.png type7.png type8.png type9.png type10.png result.png hover.png preview.png vers.png sel.png; do
     cp "$media"/$f "$dest/assets/"

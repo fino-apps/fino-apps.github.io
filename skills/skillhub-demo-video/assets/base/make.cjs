@@ -60,14 +60,7 @@ const values = {
 const template=fs.readFileSync('template.txt','utf8')
 const html=template.replace(/\b[A-Z_]{4,}\b/g,k=>values[k]??k)
 for(const name of ['logo.png','gsap.min.js','score.wav']) fs.accessSync('assets/'+name)
-// Keep the original attack and decay. Crossfade two sections of the 40 s bed.
-const source='assets/score.wav', output='assets/music.wav'
-if(duration===40) fs.copyFileSync(source,output)
-else {
-  const cut=round((duration+1.2)/2)
-  const filter=`[0:a]atrim=0:${cut},asetpts=PTS-STARTPTS[a];[1:a]atrim=${round(40-cut)}:40,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=1.2:c1=qsin:c2=qsin[out]`
-  execFileSync('ffmpeg',['-v','error','-y','-i',source,'-i',source,'-filter_complex',filter,'-map','[out]',output])
-}
+execFileSync('python3', ['music.py', 'assets/score.wav', 'assets/music.wav', String(duration)])
 fs.writeFileSync('tour.srt',caps.map(([a,b,c],i)=>[i+1,stamp(a)+' --> '+stamp(b),c,''].join('\n')).join('\n'))
 fs.writeFileSync('index.html',html)
 fs.writeFileSync('snapshots.txt', [0,...caps.slice(1).map(([a,b])=>round(b-.45)),round(duration-.1)].join(','))
