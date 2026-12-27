@@ -27,9 +27,10 @@
     "@type": "SoftwareApplication",
     "name": "skillhub",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "macOS 13+",
+    "operatingSystem": ["macOS 13+", "Windows x64"],
+    "softwareVersion": "0.2.8",
     "url": "https://fino-apps.github.io/skillhub/",
-    "downloadUrl": "https://github.com/fino-apps/skillhub/releases",
+    "downloadUrl": "https://github.com/fino-apps/skillhub/releases/tag/v0.2.8",
     "codeRepository": "https://github.com/fino-apps/skillhub",
     "description": "本地优先的 AI Agent Skills 图形化管理工具，支持多渠道收录、版本差异对比、工作区同步、调用统计与 MCP 服务集成。"
   }
@@ -57,9 +58,25 @@
         <div>
           <h1 id="hero-title">skillhub<br><span>本地 AI 技能库</span></h1>
           <p class="hero-copy">从 GitHub 和 skills.sh 发现技能，核对来源和版本，再添加到 WorkBuddy、Codex 或 Claude Code。</p>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/fino-apps/skillhub/releases">下载 macOS 版 <span aria-hidden="true">↗</span></a>
-            <a class="examples" href="#getting-started">快速开始</a>
+          <div class="downloads" id="downloads">
+            <div class="download-heading">
+              <strong>下载桌面版 <a href="https://github.com/fino-apps/skillhub/releases/tag/v0.2.8" title="查看发布说明与首次打开指引">v0.2.8 ↗</a></strong>
+              <a class="examples" href="#getting-started">快速开始 ↓</a>
+            </div>
+            <div class="download-options">
+              <a class="button" href="https://github.com/fino-apps/skillhub/releases/download/v0.2.8/skillhub-v0.2.8-darwin-arm64.dmg">
+                <img src="../assets/bootstrap-icons/apple.svg" width="21" height="21" alt="">
+                <span>macOS<small>Apple Silicon</small></span>
+              </a>
+              <a class="button" href="https://github.com/fino-apps/skillhub/releases/download/v0.2.8/skillhub-v0.2.8-darwin-amd64.dmg">
+                <img src="../assets/bootstrap-icons/apple.svg" width="21" height="21" alt="">
+                <span>macOS<small>Intel</small></span>
+              </a>
+              <a class="button" href="https://github.com/fino-apps/skillhub/releases/download/v0.2.8/skillhub-v0.2.8-windows-amd64.exe">
+                <img src="../assets/bootstrap-icons/windows.svg" width="21" height="21" alt="">
+                <span>Windows<small>x64</small></span>
+              </a>
+            </div>
           </div>
         </div>
         <div>
@@ -132,12 +149,12 @@
       <div class="start-row">
         <div>
           <h3><span>01</span>安装桌面版</h3>
-          <p>在 macOS 13 或更高版本上，<a href="https://github.com/fino-apps/skillhub/releases">下载适用于 Apple Silicon 或 Intel 的 DMG</a>，将 skillhub 拖入「应用程序」。</p>
+          <p><a href="#downloads">选择对应的安装包</a>。macOS 13 及以上版本打开 DMG，将 skillhub 拖入「应用程序」。Windows x64 运行 EXE，需安装 WebView2 Runtime。</p>
           <p class="hint">打开「我的助手」，确认列表中有 WorkBuddy。</p>
         </div>
         <div class="command-block shell">
           <div class="code-bar">
-            <span>本地数据与日志</span>
+            <span>macOS 本地数据与日志</span>
           </div>
           <pre tabindex="0"><code>~/Library/Application Support/skillhub/
 ~/Library/Logs/skillhub/app.log</code></pre>
