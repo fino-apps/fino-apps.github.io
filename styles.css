@@ -81,7 +81,8 @@ h1 { font-weight: 800; }
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
   gap: clamp(2rem, 4vw, 4rem);
   align-items: center;
-  padding-block: clamp(4rem, 6.5vw, 6.5rem);
+  --intro-space: clamp(4rem, 6.5vw, 6.5rem);
+  padding-block: var(--intro-space);
 }
 .intro h1 { font-size: clamp(2.6rem, 4.7vw, 4rem); line-height: 1.22; letter-spacing: -.055em; }
 .intro h1 span { color: var(--blue); white-space: nowrap; }
@@ -157,6 +158,21 @@ h1 { font-weight: 800; }
   color: var(--muted);
   background: transparent;
   cursor: pointer;
+}
+@media (min-width: 55.01rem) {
+  .demo-grid:has(.demo-picker:not([hidden])) {
+    /* 轮播标题占用首屏上下留白，保留视频原始比例。 */
+    --picker-height: 5.5rem;
+    padding-block: calc(var(--intro-space) - var(--picker-height) / 2);
+  }
+  .demo-picker:not([hidden]) { gap: .25rem; margin-top: .75rem; }
+  .demo-picker button { line-height: 1.25rem; }
+}
+@media (min-width: 55.01rem) and (max-width: 72rem) {
+  .demo-grid:has(.demo-picker:not([hidden])) { --picker-height: 6.5rem; min-height: 27rem; }
+  .demo-picker:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .demo-picker button { padding: .25rem; }
+  .downloads { margin-top: 1rem; }
 }
 .demo-picker button:hover, .demo-picker button[aria-pressed="true"] { color: var(--blue); background: #e2edff; }
 .demo-dialog {
