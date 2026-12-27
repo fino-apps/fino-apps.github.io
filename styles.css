@@ -121,7 +121,7 @@ h1 { font-weight: 800; }
 .demo-toggle { left: .75rem; width: 2.5rem; }
 .demo-toggle[hidden], .demo-toggle.playing .play, .demo-toggle:not(.playing) .pause { display: none; }
 .demo-open:hover .demo-badge, .demo-toggle:hover, .demo-close:hover { background: var(--blue); }
-.demo-picker:not([hidden]) { display: flex; justify-content: center; gap: .4rem; margin-top: 1rem; }
+.demo-picker:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: 1rem; }
 .demo-picker button {
   border: 0;
   border-radius: 999px;
@@ -256,6 +256,7 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
 }
 @media (max-width: 36rem) {
   .demo-picker:not([hidden]) { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .demo-picker button:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
   .container { width: calc(100% - 2rem); }
   .header-inner { padding-block: .65rem; gap: .4rem .85rem; flex-wrap: wrap; }
   .demo-grid { padding-block: 2.5rem; gap: 2.25rem; }
