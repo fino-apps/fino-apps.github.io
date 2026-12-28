@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N5XKN3SC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>skillhub · Fino Apps</title>
@@ -64,15 +71,15 @@
               <a class="examples" href="#getting-started">快速开始 ↓</a>
             </div>
             <div class="download-options">
-              <a class="button" href="https://github.com/fino-apps/skillhub/releases/download/v0.3.0/skillhub-v0.3.0-darwin-arm64.dmg">
+              <a class="button" data-download-platform="mac_arm64" href="https://github.com/fino-apps/skillhub/releases/download/v0.3.0/skillhub-v0.3.0-darwin-arm64.dmg">
                 <img src="../assets/bootstrap-icons/apple.svg" width="21" height="21" alt="">
                 <span>macOS<small>Apple Silicon</small></span>
               </a>
-              <a class="button" href="https://github.com/fino-apps/skillhub/releases/download/v0.3.0/skillhub-v0.3.0-darwin-amd64.dmg">
+              <a class="button" data-download-platform="mac_intel" href="https://github.com/fino-apps/skillhub/releases/download/v0.3.0/skillhub-v0.3.0-darwin-amd64.dmg">
                 <img src="../assets/bootstrap-icons/apple.svg" width="21" height="21" alt="">
                 <span>macOS<small>Intel</small></span>
               </a>
-              <a class="button" href="https://github.com/fino-apps/skillhub/releases/download/v0.3.0/skillhub-v0.3.0-windows-amd64.exe">
+              <a class="button" data-download-platform="windows" href="https://github.com/fino-apps/skillhub/releases/download/v0.3.0/skillhub-v0.3.0-windows-amd64.exe">
                 <img src="../assets/bootstrap-icons/windows.svg" width="21" height="21" alt="">
                 <span>Windows<small>x64</small></span>
               </a>

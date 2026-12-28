@@ -1,3 +1,9 @@
+document.querySelectorAll("[data-download-platform]").forEach((link) => {
+  link.addEventListener("click", () => {
+    window.dataLayer.push({ event: "download_click", platform: link.dataset.downloadPlatform });
+  });
+});
+
 const copyStatus = document.querySelector("#copy-status");
 
 if (navigator.clipboard?.writeText) {
