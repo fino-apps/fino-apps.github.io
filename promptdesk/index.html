@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N5XKN3SC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 Fino + AI 开发桌面应用 · PromptDesk 实战教程</title>
+  <meta name="description" content="以 PromptDesk 为例，学习用 Fino 生成前后端工程、用 AI 实现搜索，并将应用打包为 macOS 桌面程序。提供分章视频、示例源码与实践命令。">
+  <link rel="canonical" href="https://fino-apps.github.io/promptdesk/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Fino Apps">
+  <meta property="og:title" content="Fino 桌面应用实战 · PromptDesk">
+  <meta property="og:description" content="以 PromptDesk 为例，学习用 Fino 生成前后端工程、用 AI 实现搜索，并将应用打包为 macOS 桌面程序。提供分章视频、示例源码与实践命令。">
+  <meta property="og:url" content="https://fino-apps.github.io/promptdesk/">
+  <meta property="og:image" content="https://fino-apps.github.io/assets/videos/promptdesk.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site.js" defer></script>
+</head>
+<body id="top" class="site">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../"><img src="../favicon.svg" width="32" height="32" alt=""> Fino Apps</a>
+      <nav aria-label="主导航">
+        <a href="../#projects">开源项目</a>
+        <a href="#features">视频章节</a>
+        <a href="#steps">开发步骤</a>
+        <a class="github-link" href="#practice">动手实践</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="container demo-grid">
+        <div>
+          <p class="course-label">Fino 实战教程　/　PromptDesk</p>
+          <h1 id="hero-title">用 Fino + AI<br><span>开发桌面应用</span></h1>
+          <p class="hero-copy">从空目录开始，做一个本地提示词库。用 Proto 定义数据和接口，让 Fino 生成工程，再用 AI 补上搜索逻辑，打包成 macOS 应用。</p>
+          <div class="actions">
+            <a class="button primary" href="#steps">开始学习 ↓</a>
+            <a class="examples" href="https://github.com/fino-apps/promptdesk">GitHub 示例源码 ↗</a>
+          </div>
+        </div>
+        <div class="demo" id="demo">
+          <a class="demo-open" href="../assets/videos/promptdesk.mp4" aria-label="放大观看 PromptDesk 实战教程，90 秒" aria-haspopup="dialog">
+            <video muted loop playsinline preload="none" poster="../assets/videos/promptdesk.webp" src="../assets/videos/promptdesk-preview.mp4" aria-hidden="true"></video>
+            <span class="demo-badge" aria-hidden="true">01:30
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+              </svg>
+            </span>
+          </a>
+          <button class="demo-toggle" type="button" aria-label="播放预览" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path class="play" d="M6 3v18l15-9z"/>
+              <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+            </svg>
+          </button>
+        </div>
+        <dialog class="demo-dialog" aria-label="PromptDesk 实战教程">
+          <button class="demo-close" type="button" aria-label="关闭视频" autofocus>×</button>
+          <video controls playsinline preload="none" poster="../assets/videos/promptdesk.webp" aria-label="PromptDesk 开发与使用演示"></video>
+        </dialog>
+      </div>
+    </section>
+
+    <section class="container chapters" id="features" aria-labelledby="chapters-title">
+      <div class="section-heading">
+        <h2 id="chapters-title">视频章节</h2>
+        <a href="../assets/videos/promptdesk.mp4" data-play-demo="0" aria-haspopup="dialog">播放完整教程 · 01:30</a>
+      </div>
+      <div class="chapter-links">
+        <a href="../assets/videos/promptdesk.mp4#t=0" data-play-demo="0" aria-haspopup="dialog"><time datetime="PT0S">00:00</time>体验成品</a>
+        <a href="../assets/videos/promptdesk.mp4#t=8" data-play-demo="8" aria-haspopup="dialog"><time datetime="PT8S">00:08</time>创建项目</a>
+        <a href="../assets/videos/promptdesk.mp4#t=12" data-play-demo="12" aria-haspopup="dialog"><time datetime="PT12S">00:12</time>定义 Proto 契约</a>
+        <a href="../assets/videos/promptdesk.mp4#t=16" data-play-demo="16" aria-haspopup="dialog"><time datetime="PT16S">00:16</time>生成工程</a>
+        <a href="../assets/videos/promptdesk.mp4#t=26" data-play-demo="26" aria-haspopup="dialog"><time datetime="PT26S">00:26</time>实现搜索</a>
+        <a href="../assets/videos/promptdesk.mp4#t=37" data-play-demo="37" aria-haspopup="dialog"><time datetime="PT37S">00:37</time>运行测试</a>
+        <a href="../assets/videos/promptdesk.mp4#t=41" data-play-demo="41" aria-haspopup="dialog"><time datetime="PT41S">00:41</time>构建与打包</a>
+        <a href="../assets/videos/promptdesk.mp4#t=49" data-play-demo="49" aria-haspopup="dialog"><time datetime="PT49S">00:49</time>操作与验收</a>
+      </div>
+    </section>
+
+    <section class="section container" id="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">从契约到桌面应用</h2>
+      <p class="lesson-note">先<a href="../#cli">安装 Fino</a>，准备 Go 1.27.5、Node.js 22.12+、protoc-gen-go 和 protoc-gen-go-grpc。用 <a href="https://github.com/fino-apps/promptdesk/tree/main/proto/promptdesk">GitHub 上的契约</a>对照练习。视频使用录制时的版本，字段名和打包路径以仓库 main 分支为准。想直接运行成品？<a href="#practice">跳到动手实践 ↓</a></p>
+      <div class="start-row">
+        <div>
+          <h3><span>01</span>创建桌面项目</h3>
+          <p>在另一个空目录运行命令。<code>--desktop</code> 会加入 MyGo 桌面窗口所需的配置。进入生成的 <code>promptdesk</code> 目录，查看 <code>package.yaml</code> 和 <code>fino.yaml</code>。</p>
+          <p class="hint">前者管理模块路径和依赖，后者选择 SQLite 并开启桌面模式。</p>
+        </div>
+        <div class="command-block shell">
+          <div class="code-bar">
+            <span>在空目录执行，后续命令沿用同一终端</span>
+            <button type="button" data-copy hidden>复制命令</button>
+          </div>
+          <pre tabindex="0"><code>export GOTOOLCHAIN=go1.27.5
+fino create --package=promptdesk --repo=github.com/fino-apps/promptdesk --desktop
+cd promptdesk</code></pre>
+        </div>
+      </div>
+      <div class="start-row">
+        <div>
+          <h3><span>02</span>定义集合、提示词和接口</h3>
+          <p>在示例的 <code>proto/promptdesk/</code> 中，<code>collection.proto</code> 定义集合，<code>prompt.proto</code> 用 <code>collection_id</code> 将提示词关联到集合。打开 <code>v1/promptdesk.proto</code>，查看列表请求如何传入筛选条件。</p>
+          <p class="hint">先在练习目录之外克隆<a href="#practice">完整示例</a>。把练习项目的默认 <code>proto/</code> 移到项目外备份，再从示例复制整个 <code>proto/</code>、<code>package.yaml</code> 和 <code>fino.yaml</code> 到练习项目根目录。</p>
+        </div>
+        <div class="command-block shell">
+          <div class="code-bar">
+            <span>ListPromptsRequest · 关键字段（省略校验选项）</span>
+            <button type="button" data-copy hidden>复制字段</button>
+          </div>
+          <pre tabindex="0"><code>string collection_id = 1;
+string query = 2;
+string tag = 3;
+optional bool pinned = 4;</code></pre>
+        </div>
+      </div>
+      <div class="start-row">
+        <div>
+          <h3><span>03</span>生成前后端工程</h3>
+          <p>先检查工具链和契约，再运行构建。完成后，沿着一次请求看生成的代码：从 <code>frontend/generated/api-client.ts</code> 发起调用，在 <code>go/promptdesk/v1/</code> 查看请求类型，最后找到 <code>backend/internal/promptdesk/</code> 中的服务实现。</p>
+        </div>
+        <div class="command-block shell">
+          <div class="code-bar">
+            <span>在练习项目根目录执行</span>
+            <button type="button" data-copy hidden>复制命令</button>
+          </div>
+          <pre tabindex="0"><code>fino doctor --output=. --targets=api,service,frontend
+fino build --output=. --targets=api,service,frontend</code></pre>
+        </div>
+      </div>
+      <div class="start-row">
+        <div>
+          <h3><span>04</span>让 AI 补上搜索逻辑</h3>
+          <p>对比两个工程里的 <code>backend/internal/promptdesk/infra/repo/dao/prompt_dao.go</code>。生成的 <code>filteredQuery</code> 已按集合过滤，示例还会匹配标题、正文和标签。</p>
+          <p class="hint">把提示词交给 AI，检查它修改的文件和新增的测试。用仅在正文中出现的词搜索，确认能命中正确记录。</p>
+        </div>
+        <div class="command-block shell">
+          <div class="code-bar">
+            <span>给 AI 编程助手的任务</span>
+            <button type="button" data-copy hidden>复制提示词</button>
+          </div>
+          <pre tabindex="0"><code>阅读 AGENTS.md 和 skills/fino/SKILL.md。沿着 ListPrompts 请求检查字段映射，在手写扩展点实现关键词搜索、精确标签筛选和置顶筛选。关键词忽略大小写，匹配标题、正文或标签。列表和总数共用过滤条件。补充 SQLite 测试并运行，不修改标有 DO NOT EDIT 的文件。</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow container" aria-labelledby="roles-title">
+      <h2 id="roles-title">谁来完成哪一步？</h2>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>
+        <h3>开发者定义验收标准</h3>
+        <ul><li>决定哪些字段可以搜索</li><li>审核契约、代码改动和测试结果</li></ul>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg>
+        <h3>Fino 生成基础工程</h3>
+        <ul><li>从 Proto 生成类型和服务代码</li><li>同步前端接口和调用代码</li></ul>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+        <h3>AI 实现业务规则</h3>
+        <ul><li>在项目扩展点实现查询和界面交互</li><li>补充测试，检查组合筛选结果</li></ul>
+      </article>
+    </section>
+
+    <section class="section container" id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">动手实践</h2>
+      <p class="lesson-note">在新终端中选择一个空目录，克隆 <a href="https://github.com/fino-apps/promptdesk">fino-apps/promptdesk</a>。仓库已包含生成代码，准备好 Go 1.27.5 和 Node.js 22.12+ 即可跟练。已克隆的读者可直接在仓库根目录运行测试。</p>
+      <div class="start-row">
+        <div>
+          <h3>克隆示例并验证搜索</h3>
+          <p>运行服务层和数据访问层的测试，确认两个包都输出 <code>ok</code>。查看 <a href="https://github.com/fino-apps/promptdesk/blob/main/backend/internal/promptdesk/infra/repo/dao/prompt_dao_test.go"><code>prompt_dao_test.go</code></a>，理解为什么筛选标签 <code>go</code> 时不应该匹配 <code>golang</code>。</p>
+        </div>
+        <div class="command-block shell">
+          <div class="code-bar">
+            <span>在空目录执行，后续打包沿用同一终端</span>
+            <button type="button" data-copy hidden>复制命令</button>
+          </div>
+          <pre tabindex="0"><code>git clone https://github.com/fino-apps/promptdesk.git
+cd promptdesk
+export GOTOOLCHAIN=go1.27.5
+go -C backend test -count=1 ./internal/promptdesk/app ./internal/promptdesk/infra/repo/dao</code></pre>
+        </div>
+      </div>
+      <div class="start-row">
+        <div>
+          <h3>打包并打开桌面应用</h3>
+          <p>需要 macOS 13 或更高版本和 Xcode Command Line Tools。脚本会安装前端依赖，并按本机架构生成应用和 DMG 安装包。</p>
+          <p class="hint">新建一条仅在正文中包含 SQLite 的提示词。搜索 sqlite，复制正文，再重新打开应用确认记录仍在。</p>
+        </div>
+        <div class="command-block shell">
+          <div class="code-bar">
+            <span>macOS · Intel 与 Apple Silicon</span>
+            <button type="button" data-copy hidden>复制命令</button>
+          </div>
+          <pre tabindex="0"><code>./deploy/desktop/build.sh
+open ".fino/desktop/darwin-$(go env GOARCH)/promptdesk.app"</code></pre>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://github.com/fino-apps/promptdesk">GitHub 示例源码 ↗</a>
+        <a class="examples" href="../#cli">安装 Fino →</a>
+        <a class="examples" href="../assets/videos/promptdesk.mp4" download>下载教程视频 ↓</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="#top"><img src="../favicon.svg" width="32" height="32" alt=""> Fino Apps</a>
+      <div class="footer-links">
+        <a href="https://github.com/fino-apps/fino-dist/releases">Releases</a>
+        <a href="https://github.com/fino-apps">GitHub 组织</a>
+        <a href="https://github.com/fino-apps/fino-apps.github.io/issues">反馈</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="https://github.com/fino-apps/fino-apps.github.io">网站源码</a>
+      </div>
+    </div>
+  </footer>
+  <span class="sr-only" id="copy-status" role="status"></span>
+</body>
+</html>

@@ -95,14 +95,17 @@ if (demo?.showModal) {
     syncPreview();
   }).observe(preview);
 
-  open.addEventListener("click", (event) => {
+  function playDemo(event) {
     event.preventDefault();
     demo.showModal();
     preview.pause();
     if (video.src !== open.href) video.src = open.href;
-    video.currentTime = 0;
+    video.currentTime = Number(event.currentTarget.dataset.playDemo || 0);
     video.play().catch(() => video.focus());
-  });
+  }
+
+  open.addEventListener("click", playDemo);
+  document.querySelectorAll("[data-play-demo]").forEach((link) => link.addEventListener("click", playDemo));
   demo.querySelector("button").addEventListener("click", () => demo.close());
   demo.addEventListener("click", (event) => {
     if (event.target === demo) demo.close();

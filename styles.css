@@ -360,3 +360,24 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
   .github-link { padding-left: .65rem; }
   [data-copy] { min-height: 2.75rem; }
 }
+
+/* Project tutorials */
+.project-type, .course-label { color: var(--blue); font-size: .88rem; font-weight: 600; }
+.project-type { margin-left: .5rem; vertical-align: middle; }
+.course-label { margin-bottom: .85rem; }
+.chapters { padding-block: 2.25rem 3rem; }
+.chapters .section-heading { align-items: center; flex-wrap: wrap; gap: .6rem; }
+.chapters a { text-decoration: none; font-weight: 550; }
+.chapter-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: 1.5rem; }
+.chapter-links a { display: flex; align-items: center; gap: .8rem; padding: .85rem 1rem; border-radius: .6rem; color: var(--ink); background: #f5f8fd; }
+.chapter-links time { color: var(--blue); font: 600 .85rem var(--mono); }
+.chapter-links a:hover, .chapter-links a:focus-visible { background: #e6efff; color: var(--blue); }
+.lesson-note { max-width: 56em; margin-top: .75rem; color: var(--muted); line-height: 1.85; }
+@media (max-width: 60rem) {
+  .chapter-links { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 36rem) {
+  .chapters .section-heading { align-items: start; }
+  .chapter-links { gap: .5rem; }
+  .chapter-links a { flex-direction: column; align-items: start; gap: .2rem; padding: .65rem .8rem; font-size: .9rem; }
+}

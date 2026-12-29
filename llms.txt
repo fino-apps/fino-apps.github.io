@@ -9,6 +9,8 @@ Fino CLI 基于 Protobuf 契约生成 Go 后端（`go/`、`backend/`）、前端
 - [首页](https://fino-apps.github.io/): Fino CLI 下载、安装、生成命令与生态项目展示
 - [Fino CLI 发布页](https://github.com/fino-apps/fino-dist/releases): 下载 `darwin_arm64`、`darwin_amd64`、`linux_amd64` 二进制安装包
 - [GitHub 组织](https://github.com/fino-apps): Fino 生态全部公开仓库
+- [PromptDesk](https://fino-apps.github.io/promptdesk/): Fino + AI 桌面应用实战教程，含视频章节、Proto 契约、工程生成、业务扩展与 macOS 打包步骤
+- [PromptDesk 教学源码](https://github.com/fino-apps/promptdesk): 教程配套的完整工程，包含 Proto 契约、Go 服务、SQLite 测试与桌面打包脚本
 - [SkillHub 子页面](https://fino-apps.github.io/skillhub/): 基于 Fino 构建的本地 AI 技能管理器介绍与快速上手
 - [SkillHub README](https://github.com/fino-apps/skillhub/blob/main/README.md): SkillHub 完整中文文档
 - [SkillHub](https://github.com/fino-apps/skillhub): 基于 Fino 构建的单机 Skill 技能库源码仓库
