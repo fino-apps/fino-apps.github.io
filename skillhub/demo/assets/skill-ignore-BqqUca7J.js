@@ -1,0 +1,1 @@
+var e=new Set([`.git`,`node_modules`,`.venv`,`__pycache__`,`.pytest_cache`,`.mypy_cache`,`.ruff_cache`]),t=new Set([`.DS_Store`,`Thumbs.db`]);function n(t){let n=t.replace(/\\/g,`/`).split(`/`);for(let t=0;t<n.length-1;t++)if(e.has(n[t]))return n[t];return``}export{e as n,t as r,n as t};
