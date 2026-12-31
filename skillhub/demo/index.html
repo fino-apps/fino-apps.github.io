@@ -17,6 +17,10 @@
       try {
         const theme = localStorage.getItem("fino-theme");
         const palette = localStorage.getItem("skillhub-palette");
+        const locale = localStorage.getItem("skillhub-locale");
+        if (locale === "en-US" || locale === "zh-CN") document.documentElement.lang = locale;
+        else if (locale && locale.toLowerCase().startsWith("en")) document.documentElement.lang = "en-US";
+        else document.documentElement.lang = "zh-CN";
         const validPalettes = ["chatgpt", "goland", "absolutely", "ayu", "catppuccin", "dracula", "everforest", "github", "gruvbox", "linear", "lobster", "oscurange", "raycast", "rose-pine", "sentry", "solarized", "temple", "tokyo-night", "vercel", "vscode-plus", "xcode"];
         if (palette === "codex") document.documentElement.dataset.palette = "chatgpt";
         else if (palette && validPalettes.includes(palette)) document.documentElement.dataset.palette = palette;
@@ -27,8 +31,8 @@
         document.documentElement.dataset.theme = isDark ? "dark" : "light";
       }
     </script>
-    <script type="module" crossorigin src="/skillhub/demo/assets/index-sR9C6D3K.js"></script>
-    <link rel="stylesheet" crossorigin href="/skillhub/demo/assets/index-Cic12HjG.css">
+    <script type="module" crossorigin src="/skillhub/demo/assets/index-ClbzDQeN.js"></script>
+    <link rel="stylesheet" crossorigin href="/skillhub/demo/assets/index-feepgisl.css">
   </head>
   <body>
     <div id="root"></div>
