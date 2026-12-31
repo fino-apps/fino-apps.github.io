@@ -120,7 +120,7 @@ h1 { font-weight: 800; }
   justify-content: space-between;
   gap: .85rem;
   margin-top: .65rem;
-  padding: .85rem 1.15rem;
+  padding: 1.15rem;
   border: 1px solid #c9d9fb;
   border-radius: .85rem;
   background: #f0f5ff;
@@ -133,10 +133,10 @@ h1 { font-weight: 800; }
   border-color: #92b2f6;
   box-shadow: 0 4px 12px #2457d614;
 }
-.demo-try-copy { display: flex; align-items: baseline; gap: .55rem; min-width: 0; }
-.demo-try-copy strong { font-size: .98rem; color: var(--ink); white-space: nowrap; }
+.demo-try-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; min-width: 0; }
+.demo-try-copy strong { font-size: 1.125rem; color: var(--ink); white-space: nowrap; }
 .demo-try-copy small { font-size: .82rem; color: var(--muted); font-weight: 400; white-space: nowrap; }
-.demo-try-cta { flex: none; color: var(--blue); font-size: .92rem; font-weight: 600; white-space: nowrap; }
+.demo-try-cta { flex: none; color: var(--blue); font-size: 1rem; font-weight: 600; white-space: nowrap; }
 .demo-grid:has(.demo-try-card) .downloads { margin-top: 1rem; }
 @media (min-width: 55.01rem) {
   .demo-grid:has(.demo-try-card) {
